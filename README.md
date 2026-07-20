@@ -1,32 +1,38 @@
-# React + TypeScript + Vite
+# rzliu-design-system
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Unified design system (tokens + components) shared across apps.
 
-Currently, two official plugins are available:
+## Quickstart
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install          # install dependencies
+npm run dev           # start the Vite dev server
+npm run storybook     # start Storybook (component playground/docs) on :6006
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Common commands
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Run the app locally with HMR |
+| `npm run build` | Typecheck (`tsc -b`) then production build with Vite |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Run Oxlint |
+| `npm run storybook` | Run Storybook locally for developing/reviewing components in isolation |
+| `npm run build-storybook` | Build a static Storybook site |
+
+## Project structure
+
+```
+src/
+  index.css     # Tailwind entry point
+  App.tsx       # app shell (not part of the design system itself)
+  stories/      # Storybook stories
+.storybook/     # Storybook config
+```
+
+## Stack
+
+- [Vite](https://vite.dev/) + React + TypeScript
+- [Tailwind CSS v4](https://tailwindcss.com/) (via `@tailwindcss/vite`)
+- [Storybook](https://storybook.js.org/) for component development and docs
