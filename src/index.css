@@ -1,8 +1,10 @@
 @import "tailwindcss";
 @import "@fontsource-variable/albert-sans";
+@import "@fontsource-variable/geom";
 
 @theme {
   --font-sans: "Albert Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-geometric: "Geom Variable", ui-sans-serif, system-ui, sans-serif;
 
   /* 4px base grid — Tailwind's default, kept intentionally. p-*, m-*, gap-*, w-*, h-*, etc. are all multiples of this. */
   --spacing: 0.25rem;

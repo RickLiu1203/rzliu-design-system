@@ -1,0 +1,44 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { TypeScaleTable, FontWeightTable, FontFamilyTable } from './TypeScale'
+import { TypePlayground } from './TypePlayground'
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+## Font families
+
+Two self-hosted variable fonts, both via Fontsource — no Google Fonts runtime
+dependency. [Albert Sans](https://fonts.google.com/specimen/Albert+Sans) is the primary
+font, applied globally as the `--font-sans` token so no class is needed anywhere.
+[Geom](https://fonts.google.com/specimen/Geom) is a secondary font for callouts, headings,
+or other accents that want contrast from body text — opt in with `font-geometric`.
+
+```css
+--font-sans: "Albert Sans Variable", ui-sans-serif, system-ui, sans-serif;
+--font-geometric: "Geom Variable", ui-sans-serif, system-ui, sans-serif;
+```
+
+<FontFamilyTable />
+
+## Playground
+
+Both fonts are variable, so weight is a continuous axis rather than a fixed set of
+cuts — drag the slider to see it. Type your own sample text to try real content.
+
+<TypePlayground />
+
+## Type scale
+
+Tailwind's default `text-*` scale, unchanged. Values below are read live from the
+`--text-*` CSS variables, so this table always reflects the real tokens rather than a
+hardcoded copy of them.
+
+<TypeScaleTable />
+
+## Font weights
+
+Albert Sans is a variable font supporting the full 100–900 weight axis, but these four
+are the ones intended for use across the system.
+
+<FontWeightTable />

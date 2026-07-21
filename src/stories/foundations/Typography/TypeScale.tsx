@@ -1,6 +1,21 @@
 import { useEffect, useState } from 'react'
 
-const SIZES = [
+export const FONTS = [
+  {
+    name: 'Albert Sans',
+    role: 'Primary — default, applied globally',
+    token: '--font-sans',
+    className: 'font-sans',
+  },
+  {
+    name: 'Geom',
+    role: 'Secondary — opt-in via class',
+    token: '--font-geometric',
+    className: 'font-geometric',
+  },
+] as const
+
+export const SIZES = [
   { key: 'xs', className: 'text-xs' },
   { key: 'sm', className: 'text-sm' },
   { key: 'base', className: 'text-base' },
@@ -29,6 +44,49 @@ type ScaleRow = {
   rem: string
   px: string
   lineHeight: string
+}
+
+export function FontFamilyTable() {
+  const [stacks, setStacks] = useState<Record<string, string>>({})
+
+  useEffect(() => {
+    setStacks({
+      '--font-sans': readVar('--font-sans'),
+      '--font-geometric': readVar('--font-geometric'),
+    })
+  }, [])
+
+  return (
+    <table className="w-full border-collapse text-left">
+      <thead>
+        <tr className="border-b border-neutral-200 text-sm text-neutral-500">
+          <th className="py-2 pr-4 font-medium">Token</th>
+          <th className="py-2 pr-4 font-medium">Role</th>
+          <th className="py-2 pr-4 font-medium">Class</th>
+          <th className="py-2 font-medium">Sample</th>
+        </tr>
+      </thead>
+      <tbody>
+        {FONTS.map(({ name, role, token, className }) => (
+          <tr key={token} className="border-b border-neutral-100">
+            <td className="py-3 pr-4 align-middle font-mono text-sm text-neutral-500 whitespace-nowrap">
+              {token}
+            </td>
+            <td className="py-3 pr-4 align-middle text-sm text-neutral-500">{role}</td>
+            <td className="py-3 pr-4 align-middle font-mono text-sm text-neutral-500 whitespace-nowrap">
+              {className}
+            </td>
+            <td
+              className={`py-3 align-middle text-lg text-neutral-900 ${className}`}
+              title={stacks[token]}
+            >
+              {name} — Aa Bb Cc 123
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
 }
 
 export function TypeScaleTable() {
