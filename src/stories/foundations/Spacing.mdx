@@ -1,0 +1,20 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { SpacingScaleTable } from './SpacingScale'
+
+<Meta title="Foundations/Spacing" />
+
+# Spacing
+
+Unlike the type scale, Tailwind's spacing isn't a named list of steps — it's a single
+base unit token that every spacing utility (`p-*`, `m-*`, `gap-*`, `w-*`, `h-*`,
+`space-*`, `inset-*`, ...) multiplies. We kept the default 4px base grid rather than
+defining a custom scale.
+
+```css
+--spacing: 0.25rem; /* 4px */
+```
+
+A step of `4` means `p-4`, `m-4`, `gap-4`, and `w-4` all resolve to the same value
+below. Values are computed live from the real `--spacing` token, not hardcoded.
+
+<SpacingScaleTable />

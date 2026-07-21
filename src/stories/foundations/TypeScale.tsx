@@ -1,0 +1,108 @@
+import { useEffect, useState } from 'react'
+
+const SIZES = [
+  { key: 'xs', className: 'text-xs' },
+  { key: 'sm', className: 'text-sm' },
+  { key: 'base', className: 'text-base' },
+  { key: 'lg', className: 'text-lg' },
+  { key: 'xl', className: 'text-xl' },
+  { key: '2xl', className: 'text-2xl' },
+  { key: '3xl', className: 'text-3xl' },
+  { key: '4xl', className: 'text-4xl' },
+  { key: '5xl', className: 'text-5xl' },
+] as const
+
+const WEIGHTS = [
+  { name: 'Regular', className: 'font-normal', value: 400 },
+  { name: 'Medium', className: 'font-medium', value: 500 },
+  { name: 'Semibold', className: 'font-semibold', value: 600 },
+  { name: 'Bold', className: 'font-bold', value: 700 },
+] as const
+
+function readVar(name: string) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim()
+}
+
+type ScaleRow = {
+  key: string
+  className: string
+  rem: string
+  px: string
+  lineHeight: string
+}
+
+export function TypeScaleTable() {
+  const [rows, setRows] = useState<ScaleRow[]>([])
+
+  useEffect(() => {
+    setRows(
+      SIZES.map(({ key, className }) => {
+        const rem = readVar(`--text-${key}`)
+        const remValue = Number.parseFloat(rem)
+        const px = Number.isNaN(remValue) ? '—' : `${remValue * 16}px`
+        const lineHeight = readVar(`--text-${key}--line-height`) || '1'
+        return { key, className, rem, px, lineHeight }
+      }),
+    )
+  }, [])
+
+  return (
+    <table className="w-full border-collapse text-left">
+      <thead>
+        <tr className="border-b border-neutral-200 text-sm text-neutral-500">
+          <th className="py-2 pr-4 font-medium">Class</th>
+          <th className="py-2 pr-4 font-medium">Size</th>
+          <th className="py-2 pr-4 font-medium">Line height</th>
+          <th className="py-2 font-medium">Sample</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(({ key, className, rem, px, lineHeight }) => (
+          <tr key={key} className="border-b border-neutral-100">
+            <td className="py-3 pr-4 align-middle font-mono text-sm text-neutral-500">
+              text-{key}
+            </td>
+            <td className="py-3 pr-4 align-middle font-mono text-sm text-neutral-500 whitespace-nowrap">
+              {rem} / {px}
+            </td>
+            <td className="py-3 pr-4 align-middle font-mono text-sm text-neutral-500">
+              {lineHeight}
+            </td>
+            <td className={`py-3 align-middle text-neutral-900 ${className}`}>
+              Aa Bb Cc 123
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+export function FontWeightTable() {
+  return (
+    <table className="w-full border-collapse text-left">
+      <thead>
+        <tr className="border-b border-neutral-200 text-sm text-neutral-500">
+          <th className="py-2 pr-4 font-medium">Class</th>
+          <th className="py-2 pr-4 font-medium">Weight</th>
+          <th className="py-2 font-medium">Sample</th>
+        </tr>
+      </thead>
+      <tbody>
+        {WEIGHTS.map(({ name, className, value }) => (
+          <tr key={className} className="border-b border-neutral-100">
+            <td className="py-3 pr-4 align-middle font-mono text-sm text-neutral-500">
+              {className}
+            </td>
+            <td className="py-3 pr-4 align-middle font-mono text-sm text-neutral-500">
+              {value} · {name}
+            </td>
+            <td className={`py-3 align-middle text-lg text-neutral-900 ${className}`}>
+              Aa Bb Cc 123
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
