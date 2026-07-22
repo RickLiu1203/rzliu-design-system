@@ -1,0 +1,37 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { StackingTable } from './StackingScale'
+
+<Meta title="Foundations/Stacking" />
+
+# Stacking
+
+Stacking tokens manage layering and depth along the z-axis. Consistently assigning z-index layers ensures overlay elements (like dropdowns, modals, and tooltips) stack predictably and do not conflict.
+
+## Token values
+
+Values are read live from the CSS variables to ensure accuracy:
+
+<StackingTable />
+
+---
+
+## Guidelines
+
+* **Do not use arbitrary z-index values**: Avoid `z-[9999]` or inline `z-index: 99`. Always use one of the semantic tokens below.
+* **Stacking contexts**: Remember that z-index is relative to the nearest positioned parent with a stacking context. Nesting overlays inside positioned containers can disrupt layering.
+* **Pairs with Overlay**: Elements using `z-modal` or similar overlay roles should always pair with a scrim layer using `z-overlay` underneath.
+
+```css
+/* Sidebar sticky menu */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+}
+
+/* Floating custom dropdown menu */
+.dropdown-menu {
+  position: absolute;
+  z-index: var(--z-dropdown);
+}
+```

@@ -1,0 +1,44 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { SurfaceStack, DepthRules } from './DepthScale'
+
+<Meta title="Foundations/Depth" />
+
+# Depth
+
+**Borders-only.** Hierarchy comes from surface color steps and a single shared
+border — never shadows, never layered drop shadows. If something needs to feel
+“above” something else, raise its surface token and keep the same `border-border`.
+
+## Surface levels
+
+Three levels, mapped to layout roles:
+
+| Level | Token | Use for |
+| --- | --- | --- |
+| 0 | `--color-background` | Page / app canvas |
+| 1 | `--color-surface` | Cards, panels, sidebars, section shells |
+| 2 | `--color-raised` | Dropdowns, popovers, tooltips, floating menus |
+
+In light mode, the surfaces step up in lightness (`n-50` background -> `n-10` surface -> `n-0` raised) to create a clean physical layering. In dark mode, each step lightens slightly in the same manner.
+
+<SurfaceStack />
+
+## Rules
+
+<DepthRules />
+
+```css
+/* Card on the page */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+}
+
+/* Menu floating above a card */
+.menu {
+  background: var(--color-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+}
+```

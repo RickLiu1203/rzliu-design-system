@@ -1,25 +1,62 @@
 import { Meta } from '@storybook/addon-docs/blocks'
-import { BorderWidthTable, BorderRadiusTable, BorderStyleTable } from './BorderScale'
+import { BorderWidthTable, BorderRadiusTable, SemanticBorderRadiusTable, BorderStyleTable } from './BorderScale'
 
 <Meta title="Foundations/Borders" />
 
 # Borders
 
-Tailwind's default border scale, unchanged — no custom tokens defined. Radius values
-are read live from the real `--radius-*` CSS variables, so this table always reflects
-the actual tokens rather than a hardcoded copy of them. Color is intentionally out of
-scope here; it'll be covered by the Color foundation page.
+The border system defines how elements are bounded, rounded, and divided. All boundaries in our design system utilize a single shared border token and a strict width guideline to achieve a clean, cohesive layout.
 
-## Width
+## Border decisions
 
-`border-*` sets width only — pair it with a `border-{color}` class to make it visible.
+We lock three major decisions for borders in this system:
+1. **1px border width only**: All UI chrome (cards, panels, input fields, dividers) must use exactly a `1px` border (`border` / `border-DEFAULT` / `1px`). Never use thicker borders for layout chrome or components.
+2. **Slightly soft technical radius**: We officially support three semantic border-radius variables (`--radius-chip`, `--radius-control`, `--radius-panel`) mapping to slightly rounded, precise corners. Prefer these semantic tokens over the raw Tailwind scale.
+3. **Same border token**: For all three surface levels (background, surface, and raised), we use the exact same border color token (`--color-border` or `border-border`). Floating dropdowns/popovers do not get a heavier or darker border.
+
+---
+
+## Semantic radius
+
+Use these semantic tokens for rounding elements. They align with our **slightly soft technical** design aesthetic:
+
+<SemanticBorderRadiusTable />
+
+```css
+/* Card using panel radius and default border */
+.card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+}
+
+/* Button using control radius and default border */
+.btn-secondary {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+}
+```
+
+---
+
+## Raw width scale
+
+While UI chrome strictly uses `1px`, the raw Tailwind width classes are available for custom decorative borders (e.g. thick dividers, custom graphics):
 
 <BorderWidthTable />
 
-## Radius
+---
+
+## Raw radius scale
+
+For reference, these are the underlying raw radius steps defined in Tailwind:
 
 <BorderRadiusTable />
 
+---
+
 ## Style
 
+Standard border styles supported by Tailwind:
+
 <BorderStyleTable />
+

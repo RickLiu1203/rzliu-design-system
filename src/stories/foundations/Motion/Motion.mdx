@@ -1,0 +1,42 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { EasingTable, DurationTable } from './MotionScale'
+
+<Meta title="Foundations/Motion" />
+
+# Motion
+
+Motion defines how UI elements transition between states, enter the screen, or exit the screen. Consistent transitions make the interface feel responsive, natural, and premium.
+
+## Easing curves
+
+Easing curves control the acceleration and deceleration of transitions. Hover over each row to preview the transition:
+
+<EasingTable />
+
+---
+
+## Durations
+
+Durations control the speed of transitions. Faster transitions feel snappy and instant, while slower transitions are reserved for larger structural entries. Hover over each row to preview the transition speed:
+
+<DurationTable />
+
+---
+
+## Guidelines
+
+* **Default snappy hovers**: For simple hover/active shifts (like background color changes on secondary buttons or list rows), pair `duration-fast` with `ease-standard`.
+* **Structural entries**: For overlays, accordions, and sheets entering the viewport, use `duration-normal` or `duration-slow` paired with `ease-enter` to feel smooth and physically responsive.
+* **Structural exits**: For panels disappearing or slide-outs, use `duration-fast` paired with `ease-exit` to ensure the UI feels responsive and doesn't keep the user waiting.
+
+```css
+/* Snappy hover transition on button */
+.btn {
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+/* Modal overlay entry */
+.modal-overlay {
+  transition: opacity var(--duration-normal) var(--ease-enter);
+}
+```

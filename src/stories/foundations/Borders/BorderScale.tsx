@@ -21,6 +21,12 @@ const RADII = [
   { key: 'full', className: 'rounded-full', var: null },
 ] as const
 
+const SEMANTIC_RADII = [
+  { name: 'Chip', token: '--radius-chip', className: 'rounded-chip', description: 'Tight tags, badges, chips' },
+  { name: 'Control', token: '--radius-control', className: 'rounded-control', description: 'Buttons, form inputs, selection controls' },
+  { name: 'Panel', token: '--radius-panel', className: 'rounded-panel', description: 'Cards, modals, sidebars' },
+] as const
+
 const STYLES = [
   { name: 'Solid', className: 'border-solid' },
   { name: 'Dashed', className: 'border-dashed' },
@@ -112,11 +118,59 @@ export function BorderStyleTable() {
       <tbody>
         {STYLES.map(({ name, className }) => (
           <tr key={className} className="border-b border-border/50">
-            <td className="py-3 pr-4 align-middle font-mono text-sm text-foreground-medium whitespace-nowrap">
-              {className}
+            <td className="py-3 pr-4 align-middle text-sm text-foreground-high whitespace-nowrap">
+              {name}
+              <div className="font-mono text-xs text-foreground-low">{className}</div>
             </td>
             <td className="py-3 align-middle">
               <div className={`h-0 w-32 border-t-2 border-foreground-high ${className}`} />
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+export function SemanticBorderRadiusTable() {
+  const [values, setValues] = useState<Record<string, string>>({})
+
+  useEffect(() => {
+    setValues(
+      Object.fromEntries(
+        SEMANTIC_RADII.map((r) => [r.token, readVar(r.token)]),
+      ),
+    )
+  }, [])
+
+  return (
+    <table className="w-full border-collapse text-left">
+      <thead>
+        <tr className="border-b border-border text-sm text-foreground-medium">
+          <th className="py-2 pr-4 font-medium">Token / Utility</th>
+          <th className="py-2 pr-4 font-medium">Resolved Value</th>
+          <th className="py-2 pr-4 font-medium">Use Case</th>
+          <th className="py-2 font-medium">Visual</th>
+        </tr>
+      </thead>
+      <tbody>
+        {SEMANTIC_RADII.map(({ name, token, className, description }) => (
+          <tr key={token} className="border-b border-border/50">
+            <td className="py-3 pr-4 align-middle text-sm text-foreground-high">
+              <span className="font-semibold">{name}</span>
+              <div className="font-mono text-xs text-foreground-low">{token}</div>
+              <div className="font-mono text-xs text-foreground-low">.{className}</div>
+            </td>
+            <td className="py-3 pr-4 align-middle font-mono text-sm text-foreground-medium whitespace-nowrap">
+              {values[token] || '—'}
+            </td>
+            <td className="py-3 pr-4 align-middle text-sm text-foreground-medium">
+              {description}
+            </td>
+            <td className="py-3 align-middle">
+              <div className={`h-12 w-20 border border-border bg-surface ${className} flex items-center justify-center text-[10px] text-foreground-low`} style={{ borderColor: 'var(--color-border)' }}>
+                Sample
+              </div>
             </td>
           </tr>
         ))}
