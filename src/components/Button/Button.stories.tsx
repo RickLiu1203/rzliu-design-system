@@ -63,6 +63,14 @@ const meta = {
     disabled: {
       control: 'boolean',
     },
+    fullWidth: {
+      control: 'boolean',
+      description: 'Stretches the button to fill its container.',
+    },
+    isLoading: {
+      control: 'boolean',
+      description: 'Shows a spinner in place of the icon slots and disables the button.',
+    },
     children: {
       control: 'text',
       name: 'label',
@@ -74,17 +82,23 @@ const meta = {
     leadingIconName: 'none',
     trailingIconName: 'arrowRight',
     disabled: false,
+    fullWidth: false,
+    isLoading: false,
     children: 'Continue',
   },
   render: ({ leadingIconName, trailingIconName, ...args }) => {
     const Leading = ICONS[leadingIconName]
     const Trailing = ICONS[trailingIconName]
     return (
-      <Button
-        {...args}
-        leadingIcon={Leading ? <Leading /> : undefined}
-        trailingIcon={Trailing ? <Trailing /> : undefined}
-      />
+      // Fixed-width container so the `fullWidth` control has something to
+      // visibly stretch against -- without it there's no bound to fill.
+      <div className="w-80">
+        <Button
+          {...args}
+          leadingIcon={Leading ? <Leading /> : undefined}
+          trailingIcon={Trailing ? <Trailing /> : undefined}
+        />
+      </div>
     )
   },
 } satisfies Meta<StoryArgs>
@@ -142,6 +156,32 @@ export const Disabled: Story = {
       <Button variant="ghost" disabled>
         Ghost
       </Button>
+    </div>
+  ),
+}
+
+export const Loading: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="flex items-center gap-4">
+      <Button variant="solid" isLoading>
+        Solid
+      </Button>
+      <Button variant="secondary" isLoading>
+        Secondary
+      </Button>
+      <Button variant="ghost" isLoading>
+        Ghost
+      </Button>
+    </div>
+  ),
+}
+
+export const FullWidth: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="w-80">
+      <Button fullWidth>Continue</Button>
     </div>
   ),
 }

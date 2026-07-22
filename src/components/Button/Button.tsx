@@ -1,5 +1,6 @@
 import { forwardRef } from "react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { Loader2 } from "lucide-react";
 
 export type ButtonVariant = "solid" | "secondary" | "ghost";
 export type ButtonSize = "sm" | "md" | "lg";
@@ -15,6 +16,11 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Icon rendered after the label. Sized automatically to match `size`. Can
    * be combined with `leadingIcon` -- both slots are independent. */
   trailingIcon?: ReactNode;
+  /** Stretches the button to fill its container's width. */
+  fullWidth?: boolean;
+  /** Replaces `leadingIcon`/`trailingIcon` with a spinner and disables the
+   * button while a submit/async action is in flight. */
+  isLoading?: boolean;
 }
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
@@ -30,9 +36,15 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "h-control-sm gap-1.5 rounded-chip px-3.5 text-sm [&_svg]:size-icon-sm",
-  md: "h-control-md gap-2 rounded-control px-5 text-base [&_svg]:size-icon-md",
-  lg: "h-control-lg gap-2.5 rounded-control px-6 text-lg [&_svg]:size-icon-lg",
+  sm: "h-control-sm rounded-chip px-3.5 text-sm [&_svg]:size-icon-sm",
+  md: "h-control-md rounded-control px-5 text-base [&_svg]:size-icon-md",
+  lg: "h-control-lg rounded-control px-6 text-lg [&_svg]:size-icon-lg",
+};
+
+const CONTENT_GAP_CLASSES: Record<ButtonSize, string> = {
+  sm: "gap-1.5",
+  md: "gap-2",
+  lg: "gap-2.5",
 };
 
 function cx(...classes: Array<string | false | undefined>) {
@@ -46,6 +58,10 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       size = "md",
       leadingIcon,
       trailingIcon,
+      fullWidth = false,
+      isLoading = false,
+      type = "button",
+      disabled,
       className,
       children,
       ...props
@@ -55,20 +71,39 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <button
         ref={ref}
+        type={type}
+        disabled={disabled || isLoading}
+        aria-busy={isLoading || undefined}
         className={cx(
-          "inline-flex items-center justify-center whitespace-nowrap border",
+          "relative inline-flex items-center justify-center whitespace-nowrap border",
           "transition-colors duration-fast ease-standard",
           "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           "disabled:opacity-disabled disabled:pointer-events-none",
           VARIANT_CLASSES[variant],
           SIZE_CLASSES[size],
+          fullWidth && "w-full",
           className,
         )}
         {...props}
       >
-        {leadingIcon}
-        {children}
-        {trailingIcon}
+        {/* Kept in flow but invisible while loading so the button's width
+            (driven by this content) never changes; the spinner overlays it. */}
+        <span
+          className={cx(
+            "inline-flex items-center",
+            CONTENT_GAP_CLASSES[size],
+            isLoading && "invisible",
+          )}
+        >
+          {leadingIcon}
+          {children}
+          {trailingIcon}
+        </span>
+        {isLoading && (
+          <span className="absolute inset-0 flex items-center justify-center">
+            <Loader2 className="animate-spin" />
+          </span>
+        )}
       </button>
     );
   },
