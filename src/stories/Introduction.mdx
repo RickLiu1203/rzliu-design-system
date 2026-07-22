@@ -1,0 +1,46 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { GradientSample } from './foundations/Colors/ColorScale'
+
+<Meta title="Introduction" />
+
+# rzliu design system
+
+A warm black-and-white system with one decorative color moment. Everything —
+buttons, borders, surfaces, focus states — stays neutral. Color exists in
+exactly one place: named gradient trios, reserved for decorative hero moments.
+
+<GradientSample fruit="mango" />
+
+Built primarily for [rzliu.dev](https://rzliu.dev), a personal portfolio site,
+with dashboard/app UI as a secondary use case. Every token below is read live
+from the actual CSS variables in `src/index.css`, so these pages always match
+what's shipped — never a hardcoded snapshot.
+
+## Foundations
+
+| Page | What it covers |
+| --- | --- |
+| [Colors](?path=/docs/foundations-colors--docs) | Warm neutral ramp, three foreground tiers, the mango gradient |
+| [Typography](?path=/docs/foundations-typography--docs) | Albert Sans + Geom, type scale, font weights |
+| [Spacing](?path=/docs/foundations-spacing--docs) | The 4px base multiplier behind every `p-*`/`m-*`/`gap-*` |
+| [Sizing](?path=/docs/foundations-sizing--docs) | Fixed control heights and icon dimensions |
+| [Iconography](?path=/docs/foundations-iconography--docs) | Lucide, stroke width, icon sizing |
+| [Borders](?path=/docs/foundations-borders--docs) | 1px borders everywhere, semantic radius roles |
+| [Depth](?path=/docs/foundations-depth--docs) | Borders-only surface hierarchy — no shadows |
+| [Interaction](?path=/docs/foundations-interaction--docs) | Control fills, hover/active, focus ring, disabled |
+| [Stacking](?path=/docs/foundations-stacking--docs) | z-index roles for sticky, dropdown, modal, toast |
+| [Motion](?path=/docs/foundations-motion--docs) | Easing curves and durations |
+
+## Principles
+
+1. **No shadows.** Hierarchy comes from surface color steps and a single
+   shared border, never layered drop shadows.
+2. **One border token.** Every surface level uses the same `--color-border` —
+   floating panels don't get a heavier border.
+3. **Color is decorative, not functional.** Gradient tokens (`-mango`, and any
+   future fruit added alongside it) never appear on buttons, borders, or
+   badges — only as a standalone decorative surface.
+4. **No status colors.** Success/warning/error/info were deliberately cut.
+   Feedback states use the neutral foreground tiers instead.
+5. **Semantic over raw.** Prefer `--radius-control`, `--spacing-control-md`,
+   `--z-modal` over raw Tailwind scale values wherever a semantic role exists.

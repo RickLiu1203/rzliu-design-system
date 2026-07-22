@@ -1,0 +1,50 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { ControlSizeTable, IconSizeTable } from './SizingScale'
+
+<Meta title="Foundations/Sizing" />
+
+# Sizing
+
+Fixed dimensions for components that don't scale with content — control heights
+and icon dimensions. Distinct from [Spacing](?path=/docs/foundations-spacing--docs),
+which is a single 4px multiplier for gaps and padding: sizing tokens are discrete
+semantic steps (small/medium/large), not arbitrary multiples.
+
+Both scales live in Tailwind's shared `--spacing-*` namespace — the same
+mechanism [Borders](?path=/docs/foundations-borders--docs) uses for
+`--radius-chip` / `--radius-control` / `--radius-panel` — so `h-*`, `w-*`, and
+`size-*` utilities exist directly, e.g. `h-control-md`, `size-icon-sm`.
+
+## Control sizes
+
+Use these for buttons, inputs, selects — anything with a fixed interactive
+height. Pair with [Interaction](?path=/docs/foundations-interaction--docs)'s
+control fill tokens and [Borders](?path=/docs/foundations-borders--docs)'
+`--radius-control`.
+
+<ControlSizeTable />
+
+```css
+.btn-md {
+  height: var(--spacing-control-md);
+  border-radius: var(--radius-control);
+}
+```
+
+```html
+<button class="h-control-md rounded-control">Save</button>
+```
+
+---
+
+## Icon sizes
+
+Use these for icon dimensions wherever an icon appears standalone or inline —
+see [Iconography](?path=/docs/foundations-iconography--docs) for the icon set
+itself and stroke-width guidance.
+
+<IconSizeTable />
+
+```html
+<Icon class="size-icon-md" />
+```

@@ -1,0 +1,55 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { IconGrid, StrokeWidthDemo } from './IconScale'
+
+<Meta title="Foundations/Iconography" />
+
+# Iconography
+
+## Icon set
+
+We use [Lucide](https://lucide.dev) (`lucide-react`) as the single icon set
+across the system. Every icon shares a 24px grid and consistent stroke
+geometry, which matches the "slightly soft technical" feel established in
+[Borders](?path=/docs/foundations-borders--docs) — precise corners, nothing
+hand-drawn or decorative. Icons are imported individually as tree-shaken React
+components, never as an icon font or sprite sheet.
+
+```tsx
+import { Search } from 'lucide-react'
+
+<Search className="size-icon-md" />
+```
+
+## Stroke width
+
+Lucide icons default to `strokeWidth={2}`. We keep that default everywhere —
+don't mix stroke weights within the same view.
+
+<StrokeWidthDemo />
+
+## Sizing
+
+Icons use the semantic size tokens from
+[Sizing](?path=/docs/foundations-sizing--docs) — never a raw pixel value or an
+arbitrary Tailwind step.
+
+| Token | Utility | Use case |
+| --- | --- | --- |
+| `--spacing-icon-sm` | `size-icon-sm` | Inline with text, dense UI |
+| `--spacing-icon-md` | `size-icon-md` | Default control icon size |
+| `--spacing-icon-lg` | `size-icon-lg` | Standalone icon buttons |
+
+## Color
+
+Icons inherit the same neutral foreground tiers as text —
+`text-foreground-high/medium/low`. Icons never pick up gradient (`-mango`)
+colors; those stay reserved for decorative surfaces only, per
+[Colors](?path=/docs/foundations-colors--docs).
+
+## Reference set
+
+A curated sample of icons covering common UI needs — navigation, actions,
+feedback, and disclosure. Not exhaustive; browse the full set at
+[lucide.dev/icons](https://lucide.dev/icons).
+
+<IconGrid />

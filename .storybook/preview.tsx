@@ -43,6 +43,27 @@ const preview: Preview = {
     // Kill Storybook's default canvas fill so body { background: var(--color-background) }
     // from index.css is what you actually see on CSF stories.
     backgrounds: { disable: true },
+
+    options: {
+      storySort: {
+        order: [
+          'Introduction',
+          'Foundations',
+          [
+            'Colors',
+            'Typography',
+            'Spacing',
+            'Sizing',
+            'Iconography',
+            'Borders',
+            'Depth',
+            'Interaction',
+            'Stacking',
+            'Motion',
+          ],
+        ],
+      },
+    },
   },
 
   // Toggles the [data-theme] override already wired up in index.css, so
