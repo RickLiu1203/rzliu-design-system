@@ -28,9 +28,6 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
     "border-transparent bg-solid text-solid-foreground hover:bg-solid-hover active:bg-solid-active",
   secondary:
     "border-border bg-transparent text-foreground-high hover:bg-interactive-hover active:bg-interactive-active",
-  // Border is transparent at rest and reveals on hover/focus alongside the
-  // fill -- keeps Ghost quieter than Secondary by default while still
-  // getting a border once engaged.
   ghost:
     "border-transparent bg-transparent text-foreground-high hover:border-border hover:bg-interactive-hover active:bg-interactive-active",
 };
@@ -86,8 +83,6 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         )}
         {...props}
       >
-        {/* Kept in flow but invisible while loading so the button's width
-            (driven by this content) never changes; the spinner overlays it. */}
         <span
           className={cx(
             "inline-flex items-center",
