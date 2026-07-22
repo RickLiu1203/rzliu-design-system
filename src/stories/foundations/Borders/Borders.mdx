@@ -1,0 +1,25 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { BorderWidthTable, BorderRadiusTable, BorderStyleTable } from './BorderScale'
+
+<Meta title="Foundations/Borders" />
+
+# Borders
+
+Tailwind's default border scale, unchanged — no custom tokens defined. Radius values
+are read live from the real `--radius-*` CSS variables, so this table always reflects
+the actual tokens rather than a hardcoded copy of them. Color is intentionally out of
+scope here; it'll be covered by the Color foundation page.
+
+## Width
+
+`border-*` sets width only — pair it with a `border-{color}` class to make it visible.
+
+<BorderWidthTable />
+
+## Radius
+
+<BorderRadiusTable />
+
+## Style
+
+<BorderStyleTable />

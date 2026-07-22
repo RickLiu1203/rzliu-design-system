@@ -2,10 +2,55 @@
 @import "@fontsource-variable/albert-sans";
 @import "@fontsource-variable/geom";
 
+:root {
+  /* Lets light-dark() below follow the OS preference automatically.
+     A manual toggle can override this later via [data-theme]. */
+  color-scheme: light dark;
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground-high);
+}
+
 @theme {
   --font-sans: "Albert Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-geometric: "Geom Variable", ui-sans-serif, system-ui, sans-serif;
 
   /* 4px base grid — Tailwind's default, kept intentionally. p-*, m-*, gap-*, w-*, h-*, etc. are all multiples of this. */
   --spacing: 0.25rem;
+
+  /* ---------- Color ----------
+     Warm neutrals in both modes, three foreground contrast tiers, no status
+     colors (success/warning/error/info). Gradient roles are namespaced per
+     fruit (-mango, -durian, ...) so multiple fruit palettes can coexist as
+     named token sets rather than one global primary/secondary/tertiary.
+     Each trio exists for exactly one purpose: a decorative gradient -- never
+     a button, border, or badge. Everything else in the UI stays black/white/gray. */
+
+  /* warm neutral primitives -- internal only, not used directly outside this block */
+  --n-0: oklch(100% 0.006 85);
+  --n-50: oklch(97.8% 0.012 85);
+  --n-100: oklch(95% 0.016 85);
+  --n-200: oklch(89.5% 0.02 85);
+  --n-400: oklch(67.5% 0.022 85);
+  --n-600: oklch(45.5% 0.018 85);
+  --n-800: oklch(25.5% 0.014 85);
+  --n-900: oklch(16.5% 0.01 85);
+  --n-950: oklch(11% 0.008 85);
+
+  --color-background: light-dark(var(--n-50), var(--n-950));
+  --color-surface: light-dark(var(--n-0), var(--n-900));
+  --color-foreground-high: light-dark(var(--n-950), var(--n-50));
+  --color-foreground-medium: light-dark(var(--n-600), var(--n-400));
+  --color-foreground-low: light-dark(var(--n-400), var(--n-600));
+  --color-border: light-dark(var(--n-200), var(--n-800));
+
+  /* Mango: green skin -> gold flesh -> vermillion blush.
+     Gradient-only -- do not use these for buttons, borders, or badges. */
+  --color-primary-mango: light-dark(oklch(66% 0.141 119.4), oklch(70% 0.149 119.4));
+  --color-secondary-mango: light-dark(oklch(66% 0.128 71.4), oklch(70% 0.136 71.4));
+  --color-tertiary-mango: light-dark(oklch(66% 0.202 36.5), oklch(70% 0.175 36.5));
 }

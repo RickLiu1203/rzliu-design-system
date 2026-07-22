@@ -37,8 +37,8 @@ export function TypePlayground() {
   }, [family.token, size.key])
 
   return (
-    <div className="rounded-lg border border-neutral-200 p-6">
-      <div className="flex flex-wrap gap-6 border-b border-neutral-100 pb-5">
+    <div className="rounded-lg border border-border p-6">
+      <div className="flex flex-wrap gap-6 border-b border-border/50 pb-5">
         <FieldGroup label="Font">
           {FONTS.map((f) => (
             <ToggleButton
@@ -71,7 +71,7 @@ export function TypePlayground() {
             step={10}
             value={weight}
             onChange={(e) => setWeight(Number(e.target.value))}
-            className="mt-1 w-44 accent-neutral-900"
+            className="mt-1 w-44 accent-foreground-high"
           />
         </FieldGroup>
       </div>
@@ -80,11 +80,11 @@ export function TypePlayground() {
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder={DEFAULT_TEXT}
-        className="mt-5 w-full border-none p-0 text-sm text-neutral-500 outline-none placeholder:text-neutral-400"
+        className="mt-5 w-full border-none p-0 text-sm text-foreground-medium outline-none placeholder:text-foreground-low"
       />
 
       <p
-        className="mt-4 min-h-12 break-words text-neutral-900"
+        className="mt-4 min-h-12 break-words text-foreground-high"
         style={{ ...previewStyle, fontWeight: weight }}
       >
         {text || DEFAULT_TEXT}
@@ -96,7 +96,7 @@ export function TypePlayground() {
 function FieldGroup({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <span className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
+      <span className="text-xs font-medium tracking-wide text-foreground-low uppercase">
         {label}
       </span>
       <div className="flex flex-wrap gap-1">{children}</div>
@@ -119,8 +119,8 @@ function ToggleButton({
       onClick={onClick}
       className={`rounded-md border px-2.5 py-1 text-sm transition-colors ${
         active
-          ? 'border-neutral-900 bg-neutral-900 text-white'
-          : 'border-neutral-200 text-neutral-600 hover:border-neutral-300'
+          ? 'border-foreground-high bg-foreground-high text-background'
+          : 'border-border text-foreground-medium hover:border-border'
       }`}
     >
       {children}

@@ -1,0 +1,45 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { SemanticTable, GradientTable, GradientSample } from './ColorScale'
+
+<Meta title="Foundations/Colors" />
+
+# Colors
+
+Warm neutrals in both light and dark mode, three foreground contrast tiers, and no
+status colors (success/warning/error/info) — those were deliberately cut. Values below
+are read live from the real CSS variables, so this page always reflects the actual
+tokens rather than a hardcoded copy of them.
+
+Tokens use `light-dark()` and follow `prefers-color-scheme` automatically via
+`color-scheme: light dark` on `:root`. The Storybook toolbar Theme control
+overrides that with `[data-theme="light"]` / `[data-theme="dark"]`.
+
+## Semantic roles
+
+<SemanticTable />
+
+## Gradient roles
+
+Gradient roles are namespaced per fruit — `--color-primary-mango`,
+`--color-secondary-mango`, `--color-tertiary-mango` — so more fruit palettes can be added
+later as their own named trios rather than overwriting a single global primary/secondary/
+tertiary. Each trio exists for exactly one purpose: a decorative gradient. They are never
+used for buttons, borders, badges, or any other UI chrome — everything else in the system
+stays black/white/gray by design.
+
+### Mango
+
+Green skin fading through gold flesh into a vermillion blush:
+
+<GradientTable fruit="mango" />
+
+<GradientSample fruit="mango" />
+
+```css
+background: radial-gradient(
+  circle at 36% 32%,
+  var(--color-tertiary-mango) 0%,
+  var(--color-secondary-mango) 45%,
+  var(--color-primary-mango) 85%
+);
+```

@@ -32,7 +32,7 @@ export function SpacingScaleTable() {
   return (
     <table className="w-full border-collapse text-left">
       <thead>
-        <tr className="border-b border-neutral-200 text-sm text-neutral-500">
+        <tr className="border-b border-border text-sm text-foreground-medium">
           <th className="py-2 pr-4 font-medium">Token</th>
           <th className="py-2 pr-4 font-medium">Value</th>
           <th className="py-2 font-medium">Visual</th>
@@ -40,16 +40,16 @@ export function SpacingScaleTable() {
       </thead>
       <tbody>
         {rows.map(({ step, rem, px }) => (
-          <tr key={step} className="border-b border-neutral-100">
-            <td className="py-3 pr-4 align-middle font-mono text-sm text-neutral-500 whitespace-nowrap">
+          <tr key={step} className="border-b border-border/50">
+            <td className="py-3 pr-4 align-middle font-mono text-sm text-foreground-medium whitespace-nowrap">
               {step}
             </td>
-            <td className="py-3 pr-4 align-middle font-mono text-sm text-neutral-500 whitespace-nowrap">
+            <td className="py-3 pr-4 align-middle font-mono text-sm text-foreground-medium whitespace-nowrap">
               {rem} / {px}px
             </td>
             <td className="py-3 align-middle">
               <div
-                className="h-3 rounded-sm bg-neutral-900"
+                className="h-3 rounded-sm bg-foreground-high"
                 style={{ width: `${Math.max((px / maxPx) * 320, 2)}px` }}
               />
             </td>

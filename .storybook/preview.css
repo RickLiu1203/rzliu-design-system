@@ -1,0 +1,81 @@
+/*
+  Storybook docs paints its own full-viewport page on .sbdocs-wrapper with a
+  hardcoded white background (Emotion: background: rgb(255, 255, 255)).
+  That sits above body, so [data-theme] / light-dark() tokens can flip while
+  the visible page stays light. Rebind docs chrome to design tokens.
+*/
+
+.sbdocs.sbdocs-wrapper {
+  background: var(--color-background) !important;
+  color: var(--color-foreground-high);
+}
+
+.sbdocs.sbdocs-content {
+  color: var(--color-foreground-high);
+}
+
+/* MDX prose from @storybook/addon-docs hardcodes dark gray text + light code
+   chips via Emotion classes. :where() has zero specificity and loses to those,
+   so use !important on the properties Storybook pins. */
+.sbdocs h1,
+.sbdocs h2,
+.sbdocs h3,
+.sbdocs h4,
+.sbdocs h5,
+.sbdocs h6,
+.sbdocs p,
+.sbdocs li,
+.sbdocs blockquote,
+.sbdocs td,
+.sbdocs th,
+.sbdocs a {
+  color: var(--color-foreground-high) !important;
+}
+
+.sbdocs h1,
+.sbdocs h2,
+.sbdocs h3,
+.sbdocs h4,
+.sbdocs h5,
+.sbdocs h6 {
+  border-color: var(--color-border) !important;
+}
+
+.sbdocs hr {
+  border-color: var(--color-border) !important;
+  background: var(--color-border) !important;
+}
+
+.sbdocs code:not(pre code) {
+  background: var(--color-surface) !important;
+  color: var(--color-foreground-high) !important;
+  border: 1px solid var(--color-border);
+}
+
+.sbdocs pre,
+.sbdocs .docblock-source {
+  background: var(--color-surface) !important;
+  color: var(--color-foreground-high) !important;
+  border-color: var(--color-border) !important;
+}
+
+/* Docs MDX zebra-stripes even tables (rgb(246,249,252)) — breaks dark mode. */
+.sbdocs table tr:nth-of-type(2n) {
+  background-color: transparent !important;
+}
+
+.sbdocs table tr {
+  background-color: transparent !important;
+}
+
+.sbdocs table {
+  color: var(--color-foreground-high);
+}
+
+/* Preparing / empty states also ship solid white fills. */
+.sb-preparing-story,
+.sb-preparing-docs,
+.sb-nopreview {
+  background: var(--color-background) !important;
+  color: var(--color-foreground-high) !important;
+}

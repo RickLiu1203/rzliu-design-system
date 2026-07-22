@@ -59,7 +59,7 @@ export function FontFamilyTable() {
   return (
     <table className="w-full border-collapse text-left">
       <thead>
-        <tr className="border-b border-neutral-200 text-sm text-neutral-500">
+        <tr className="border-b border-border text-sm text-foreground-medium">
           <th className="py-2 pr-4 font-medium">Token</th>
           <th className="py-2 pr-4 font-medium">Role</th>
           <th className="py-2 pr-4 font-medium">Class</th>
@@ -68,16 +68,16 @@ export function FontFamilyTable() {
       </thead>
       <tbody>
         {FONTS.map(({ name, role, token, className }) => (
-          <tr key={token} className="border-b border-neutral-100">
-            <td className="py-3 pr-4 align-middle font-mono text-sm text-neutral-500 whitespace-nowrap">
+          <tr key={token} className="border-b border-border/50">
+            <td className="py-3 pr-4 align-middle font-mono text-sm text-foreground-medium whitespace-nowrap">
               {token}
             </td>
-            <td className="py-3 pr-4 align-middle text-sm text-neutral-500">{role}</td>
-            <td className="py-3 pr-4 align-middle font-mono text-sm text-neutral-500 whitespace-nowrap">
+            <td className="py-3 pr-4 align-middle text-sm text-foreground-medium">{role}</td>
+            <td className="py-3 pr-4 align-middle font-mono text-sm text-foreground-medium whitespace-nowrap">
               {className}
             </td>
             <td
-              className={`py-3 align-middle text-lg text-neutral-900 ${className}`}
+              className={`py-3 align-middle text-lg text-foreground-high ${className}`}
               title={stacks[token]}
             >
               {name} — Aa Bb Cc 123
@@ -107,7 +107,7 @@ export function TypeScaleTable() {
   return (
     <table className="w-full border-collapse text-left">
       <thead>
-        <tr className="border-b border-neutral-200 text-sm text-neutral-500">
+        <tr className="border-b border-border text-sm text-foreground-medium">
           <th className="py-2 pr-4 font-medium">Class</th>
           <th className="py-2 pr-4 font-medium">Size</th>
           <th className="py-2 pr-4 font-medium">Line height</th>
@@ -116,17 +116,17 @@ export function TypeScaleTable() {
       </thead>
       <tbody>
         {rows.map(({ key, className, rem, px, lineHeight }) => (
-          <tr key={key} className="border-b border-neutral-100">
-            <td className="py-3 pr-4 align-middle font-mono text-sm text-neutral-500">
+          <tr key={key} className="border-b border-border/50">
+            <td className="py-3 pr-4 align-middle font-mono text-sm text-foreground-medium">
               text-{key}
             </td>
-            <td className="py-3 pr-4 align-middle font-mono text-sm text-neutral-500 whitespace-nowrap">
+            <td className="py-3 pr-4 align-middle font-mono text-sm text-foreground-medium whitespace-nowrap">
               {rem} / {px}
             </td>
-            <td className="py-3 pr-4 align-middle font-mono text-sm text-neutral-500">
+            <td className="py-3 pr-4 align-middle font-mono text-sm text-foreground-medium">
               {lineHeight}
             </td>
-            <td className={`py-3 align-middle text-neutral-900 ${className}`}>
+            <td className={`py-3 align-middle text-foreground-high ${className}`}>
               Aa Bb Cc 123
             </td>
           </tr>
@@ -140,7 +140,7 @@ export function FontWeightTable() {
   return (
     <table className="w-full border-collapse text-left">
       <thead>
-        <tr className="border-b border-neutral-200 text-sm text-neutral-500">
+        <tr className="border-b border-border text-sm text-foreground-medium">
           <th className="py-2 pr-4 font-medium">Class</th>
           <th className="py-2 pr-4 font-medium">Weight</th>
           <th className="py-2 font-medium">Sample</th>
@@ -148,14 +148,14 @@ export function FontWeightTable() {
       </thead>
       <tbody>
         {WEIGHTS.map(({ name, className, value }) => (
-          <tr key={className} className="border-b border-neutral-100">
-            <td className="py-3 pr-4 align-middle font-mono text-sm text-neutral-500">
+          <tr key={className} className="border-b border-border/50">
+            <td className="py-3 pr-4 align-middle font-mono text-sm text-foreground-medium">
               {className}
             </td>
-            <td className="py-3 pr-4 align-middle font-mono text-sm text-neutral-500">
+            <td className="py-3 pr-4 align-middle font-mono text-sm text-foreground-medium">
               {value} · {name}
             </td>
-            <td className={`py-3 align-middle text-lg text-neutral-900 ${className}`}>
+            <td className={`py-3 align-middle text-lg text-foreground-high ${className}`}>
               Aa Bb Cc 123
             </td>
           </tr>
