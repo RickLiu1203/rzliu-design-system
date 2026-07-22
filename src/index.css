@@ -67,14 +67,17 @@ body {
   --color-control-border: light-dark(var(--n-200), var(--n-800));
 
   /* Interactive surface shifts — ghost/secondary buttons, list rows, icon buttons.
-     Not for layout surfaces; pair with border where a control is outlined. */
-  --color-interactive-hover: light-dark(var(--n-100), var(--n-800));
-  --color-interactive-active: light-dark(var(--n-200), var(--n-850));
+     Not for layout surfaces; pair with border where a control is outlined.
+     n-200/n-400/n-600 are evenly spaced (22pt steps), so both themes escalate
+     hover -> active by the same visual amount, approaching the shared n-400
+     "active" anchor from opposite ends of the ramp. */
+  --color-interactive-hover: light-dark(var(--n-100), var(--n-850));
+  --color-interactive-active: light-dark(var(--n-200), var(--n-800));
 
   /* Solid control fills (primary button etc.) — invert of page, still neutral. */
   --color-solid: light-dark(var(--n-950), var(--n-50));
-  --color-solid-hover: light-dark(var(--n-800), var(--n-100));
-  --color-solid-active: light-dark(var(--n-600), var(--n-200));
+  --color-solid-hover: light-dark(var(--n-800), var(--n-200));
+  --color-solid-active: light-dark(var(--n-600), var(--n-400));
   --color-solid-foreground: light-dark(var(--n-50), var(--n-950));
 
   /* Focus — neutral high-contrast ring. Use with ring-2 ring-ring ring-offset-2
@@ -114,9 +117,14 @@ body {
   --spacing-control-md: 2.5rem; /* 40px -- default button/input height */
   --spacing-control-lg: 3rem; /* 48px -- hero CTAs, prominent inputs */
 
-  --spacing-icon-sm: 1rem; /* 16px -- inline with text, dense UI */
-  --spacing-icon-md: 1.25rem; /* 20px -- default control icon size */
-  --spacing-icon-lg: 1.5rem; /* 24px -- standalone icon buttons */
+  /* Icon steps are pinned to the Typography scale (like Radius pins to
+     Tailwind's own radius scale above) instead of an independent px ramp --
+     an icon next to text always lands on that text's exact type-scale step. */
+  --spacing-icon-sm: var(--text-sm); /* 14px -- pairs with control-sm/text-sm */
+  --spacing-icon-md: var(
+    --text-base
+  ); /* 16px -- pairs with control-md/text-base */
+  --spacing-icon-lg: var(--text-lg); /* 18px -- pairs with control-lg/text-lg */
 
   /* ---------- Interaction ---------- */
   --opacity-disabled: 45%;

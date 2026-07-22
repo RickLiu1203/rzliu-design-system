@@ -61,6 +61,8 @@ const preview: Preview = {
             'Stacking',
             'Motion',
           ],
+          'Components',
+          ['Button'],
         ],
       },
     },
