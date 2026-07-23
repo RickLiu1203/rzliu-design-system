@@ -49,8 +49,8 @@ const OUTER_SIZE_CLASSES: Record<InputSize, string> = {
 
 const INNER_SIZE_CLASSES: Record<InputSize, string> = {
   sm: "rounded-chip-inset px-3.5 text-sm [&_svg]:size-icon-sm",
-  md: "rounded-control-inset px-5 text-base [&_svg]:size-icon-md",
-  lg: "rounded-control-inset px-6 text-lg [&_svg]:size-icon-lg",
+  md: "rounded-control-inset px-4.5 text-base [&_svg]:size-icon-md",
+  lg: "rounded-control-inset px-5.5 text-lg [&_svg]:size-icon-lg",
 };
 
 const CONTENT_GAP_CLASSES: Record<InputSize, string> = {

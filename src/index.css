@@ -53,7 +53,7 @@ body {
      light: page sits on n-50, panels lift to white; raised matches surface
      (border + stacking context do the work). dark: each step lightens slightly. */
   --color-background: light-dark(var(--n-50), var(--n-950));
-  --color-surface: light-dark(var(--n-20), var(--n-900));
+  --color-surface: light-dark(var(--n-10), var(--n-900));
   --color-raised: light-dark(var(--n-0), var(--n-850));
 
   --color-foreground-high: light-dark(var(--n-950), var(--n-50));

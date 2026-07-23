@@ -34,8 +34,8 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
   sm: "h-control-sm rounded-chip px-3.5 text-sm [&_svg]:size-icon-sm",
-  md: "h-control-md rounded-control px-5 text-base [&_svg]:size-icon-md",
-  lg: "h-control-lg rounded-control px-6 text-lg [&_svg]:size-icon-lg",
+  md: "h-control-md rounded-control px-4.5 text-base [&_svg]:size-icon-md",
+  lg: "h-control-lg rounded-control px-5.5 text-lg [&_svg]:size-icon-lg",
 };
 
 const CONTENT_GAP_CLASSES: Record<ButtonSize, string> = {

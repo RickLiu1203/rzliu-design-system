@@ -5,8 +5,10 @@ import "./Textarea.css";
 
 export type TextareaSize = "sm" | "md" | "lg";
 
-export interface TextareaProps
-  extends Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "size"> {
+export interface TextareaProps extends Omit<
+  TextareaHTMLAttributes<HTMLTextAreaElement>,
+  "size"
+> {
   /** Maps to the sm/md/lg text and padding scale shared with `Input`. */
   size?: TextareaSize;
   /** Marks the field as failing validation. Swaps the border and error text
@@ -45,8 +47,8 @@ const OUTER_RADIUS_CLASSES: Record<TextareaSize, string> = {
 
 const FIELD_SIZE_CLASSES: Record<TextareaSize, string> = {
   sm: "px-3.5 py-2 text-sm",
-  md: "px-5 py-2.5 text-base",
-  lg: "px-6 py-3 text-lg",
+  md: "px-4.5 py-2.5 text-base",
+  lg: "px-5.5 py-3 text-lg",
 };
 
 function cx(...classes: Array<string | false | undefined>) {
