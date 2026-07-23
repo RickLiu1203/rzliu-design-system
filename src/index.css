@@ -73,13 +73,24 @@ body {
   --color-control: light-dark(var(--n-50), var(--n-950));
   --color-control-border: light-dark(var(--n-200), var(--n-800));
 
-  /* Interactive surface shifts — ghost/secondary buttons, list rows, icon buttons.
+  /* Interactive state layers — ghost/secondary buttons, list rows, icon buttons.
      Not for layout surfaces; pair with border where a control is outlined.
-     n-200/n-400/n-600 are evenly spaced (22pt steps), so both themes escalate
-     hover -> active by the same visual amount, approaching the shared n-400
-     "active" anchor from opposite ends of the ramp. */
-  --color-interactive-hover: light-dark(var(--n-100), var(--n-850));
-  --color-interactive-active: light-dark(var(--n-200), var(--n-800));
+     Translucent washes instead of solid neutral steps, so hover/active always
+     read against whatever surface sits underneath (background, surface,
+     raised, control) without per-surface tuning -- the old solid-step tokens
+     could silently collide with a surface color (as they did against
+     --color-raised) since each was one fixed value. Carries the same warm
+     hue 85 as the --n-* primitives (at their low chroma) instead of true
+     black/white, so the wash doesn't read as a cold gray against the rest
+     of the palette. */
+  --color-overlay-hover: light-dark(
+    oklch(0% 0.006 85 / 3%),
+    oklch(100% 0.006 85 / 5%)
+  );
+  --color-overlay-active: light-dark(
+    oklch(0% 0.006 85 / 9%),
+    oklch(100% 0.006 85 / 13%)
+  );
 
   /* Solid control fills (primary button etc.) — invert of page, still neutral. */
   --color-solid: light-dark(var(--n-950), var(--n-50));
@@ -142,13 +153,16 @@ body {
   /* ---------- Interaction ---------- */
   --opacity-disabled: 45%;
 
-  /* ---------- Stacking ---------- */
-  --z-sticky: 100;
-  --z-dropdown: 200;
-  --z-overlay: 300;
-  --z-modal: 400;
-  --z-popover: 500;
-  --z-toast: 600;
+  /* ---------- Stacking ----------
+     Namespaced under --z-index-* (not --z-*) so Tailwind's z-* utilities
+     (z-sticky, z-dropdown, ...) actually pick these up -- the z-* utility
+     only reads theme values from --z-index-*. */
+  --z-index-sticky: 100;
+  --z-index-dropdown: 200;
+  --z-index-overlay: 300;
+  --z-index-modal: 400;
+  --z-index-popover: 500;
+  --z-index-toast: 600;
 
   /* ---------- Motion ---------- */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);

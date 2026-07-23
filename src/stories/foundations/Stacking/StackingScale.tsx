@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 
 const LAYERS = [
-  { name: 'Sticky', token: '--z-sticky', className: 'z-sticky', role: 'Sticky headers, navigation bars' },
-  { name: 'Dropdown', token: '--z-dropdown', className: 'z-dropdown', role: 'Select popovers, dropdown lists' },
-  { name: 'Overlay', token: '--z-overlay', className: 'z-overlay', role: 'Scrims, backdrop overlays' },
-  { name: 'Modal', token: '--z-modal', className: 'z-modal', role: 'Dialog sheets, alerts, modals' },
-  { name: 'Popover', token: '--z-popover', className: 'z-popover', role: 'Tooltips, contextual popovers' },
-  { name: 'Toast', token: '--z-toast', className: 'z-toast', role: 'Snackbar notifications, system toasts' },
+  { name: 'Sticky', token: '--z-index-sticky', className: 'z-sticky', role: 'Sticky headers, navigation bars' },
+  { name: 'Dropdown', token: '--z-index-dropdown', className: 'z-dropdown', role: 'Select popovers, dropdown lists' },
+  { name: 'Overlay', token: '--z-index-overlay', className: 'z-overlay', role: 'Scrims, backdrop overlays' },
+  { name: 'Modal', token: '--z-index-modal', className: 'z-modal', role: 'Dialog sheets, alerts, modals' },
+  { name: 'Popover', token: '--z-index-popover', className: 'z-popover', role: 'Tooltips, contextual popovers' },
+  { name: 'Toast', token: '--z-index-toast', className: 'z-toast', role: 'Snackbar notifications, system toasts' },
 ] as const
 
 function readVar(name: string) {

@@ -1,0 +1,44 @@
+@keyframes dropdown-ring-sweep {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+.dropdown-ring-sweep {
+  animation: dropdown-ring-sweep var(--transition-duration-rapid)
+    var(--ease-in-out) forwards;
+}
+
+@keyframes dropdown-menu-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.dropdown-menu-enter {
+  transform-origin: top left;
+  animation: dropdown-menu-enter var(--transition-duration-blitz)
+    var(--ease-in-out) forwards;
+}
+
+@keyframes dropdown-menu-exit {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+.dropdown-menu-exit {
+  transform-origin: top left;
+  animation: dropdown-menu-exit var(--transition-duration-blitz)
+    var(--ease-in-out) forwards;
+}

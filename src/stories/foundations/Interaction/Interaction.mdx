@@ -30,10 +30,12 @@ they read as “type here” without heavy chrome.
 }
 ```
 
-## Hover & active (subtle surface shift)
+## Hover & active (state layers)
 
-Use interactive tokens on ghost buttons, icon buttons, list rows, and menu items.
-Solid (filled) controls use the solid ladder instead.
+Translucent black/white washes, not solid neutral steps -- they read correctly
+on top of any surface (background, surface, raised, control) without needing
+per-surface tuning. Use them on ghost buttons, icon buttons, list rows, and
+menu items. Solid (filled) controls use the solid ladder instead.
 
 <InteractiveTable />
 
@@ -41,8 +43,8 @@ Solid (filled) controls use the solid ladder instead.
 
 ```css
 /* Ghost / secondary */
-.btn-ghost:hover { background: var(--color-interactive-hover); }
-.btn-ghost:active { background: var(--color-interactive-active); }
+.btn-ghost:hover { background: var(--color-overlay-hover); }
+.btn-ghost:active { background: var(--color-overlay-active); }
 
 /* Primary solid */
 .btn-solid {

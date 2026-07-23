@@ -6,8 +6,8 @@ const CONTROLS = [
 ] as const
 
 const INTERACTIVE = [
-  { name: 'Hover', token: '--color-interactive-hover', className: 'bg-interactive-hover' },
-  { name: 'Active', token: '--color-interactive-active', className: 'bg-interactive-active' },
+  { name: 'Hover', token: '--color-overlay-hover', className: 'bg-overlay-hover' },
+  { name: 'Active', token: '--color-overlay-active', className: 'bg-overlay-active' },
 ] as const
 
 const SOLID = [
@@ -76,13 +76,13 @@ export function InteractiveTable() {
       <div className="flex flex-wrap gap-3">
         <button
           type="button"
-          className="rounded-control border border-border bg-transparent px-3 py-1.5 text-sm text-foreground-high hover:bg-interactive-hover active:bg-interactive-active"
+          className="rounded-control border border-border bg-transparent px-3 py-1.5 text-sm text-foreground-high hover:bg-overlay-hover active:bg-overlay-active"
         >
           Ghost hover me
         </button>
         <button
           type="button"
-          className="rounded-control border border-border bg-surface px-3 py-1.5 text-sm text-foreground-high hover:bg-interactive-hover active:bg-interactive-active"
+          className="rounded-control border border-border bg-surface px-3 py-1.5 text-sm text-foreground-high hover:bg-overlay-hover active:bg-overlay-active"
         >
           On surface
         </button>

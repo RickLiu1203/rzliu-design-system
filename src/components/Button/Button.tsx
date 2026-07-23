@@ -27,9 +27,9 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   solid:
     "border-transparent bg-solid text-solid-foreground enabled:hover:bg-solid-hover enabled:active:bg-solid-active",
   secondary:
-    "border-border bg-transparent text-foreground-high enabled:hover:bg-interactive-hover enabled:active:bg-interactive-active",
+    "border-border bg-transparent text-foreground-high enabled:hover:bg-overlay-hover enabled:active:bg-overlay-active",
   ghost:
-    "border-transparent bg-transparent text-foreground-high enabled:hover:border-border enabled:hover:bg-interactive-hover enabled:active:bg-interactive-active",
+    "border-transparent bg-transparent text-foreground-high enabled:hover:border-border enabled:hover:bg-overlay-hover enabled:active:bg-overlay-active",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

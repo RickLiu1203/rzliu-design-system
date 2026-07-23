@@ -138,7 +138,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         />
         <div
           className={cx(
-            "absolute inset-px flex items-center bg-control",
+            "absolute inset-px flex items-center bg-surface",
             INNER_SIZE_CLASSES[size],
             CONTENT_GAP_CLASSES[size],
           )}

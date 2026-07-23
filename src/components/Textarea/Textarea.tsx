@@ -138,7 +138,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
             onFocus={handleFocus}
             onBlur={handleBlur}
             className={cx(
-              "relative block w-full overflow-auto rounded-[inherit] border border-transparent bg-control bg-clip-padding text-foreground-high outline-none placeholder:text-foreground-low disabled:cursor-not-allowed",
+              "relative block w-full overflow-auto rounded-[inherit] border border-transparent bg-surface bg-clip-padding text-foreground-high outline-none placeholder:text-foreground-low disabled:cursor-not-allowed",
               resizable ? "resize-y" : "resize-none",
               FIELD_SIZE_CLASSES[size],
             )}
