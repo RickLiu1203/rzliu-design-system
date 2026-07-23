@@ -25,14 +25,15 @@ Durations control the speed of transitions. Faster transitions feel snappy and i
 
 ## Guidelines
 
-* **Default snappy hovers**: For simple hover/active shifts (like background color changes on secondary buttons or list rows), pair `duration-fast` with `ease-standard`.
+* **Default snappy hovers**: For simple hover/active shifts (like background color changes on secondary buttons or list rows), pair `duration-rapid` with `ease-standard`.
 * **Structural entries**: For overlays, accordions, and sheets entering the viewport, use `duration-normal` or `duration-slow` paired with `ease-enter` to feel smooth and physically responsive.
-* **Structural exits**: For panels disappearing or slide-outs, use `duration-fast` paired with `ease-exit` to ensure the UI feels responsive and doesn't keep the user waiting.
+* **Structural exits**: For panels disappearing or slide-outs, use `duration-rapid` paired with `ease-exit` to ensure the UI feels responsive and doesn't keep the user waiting.
+* **Micro-interactions**: For sub-100ms flourishes (a border sweeping in, a tick mark drawing), use `duration-bullet` or `duration-blitz` paired with `ease-in-out`.
 
 ```css
 /* Snappy hover transition on button */
 .btn {
-  transition: background-color var(--duration-fast) var(--ease-standard);
+  transition: background-color var(--transition-duration-rapid) var(--ease-standard);
 }
 
 /* Modal overlay entry */

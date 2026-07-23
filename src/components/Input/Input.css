@@ -1,0 +1,12 @@
+@keyframes input-ring-sweep {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+.input-ring-sweep {
+  animation: input-ring-sweep var(--transition-duration-rapid)
+    var(--ease-in-out) forwards;
+}

@@ -107,6 +107,12 @@ body {
   --radius-control: var(--radius-md);
   --radius-panel: var(--radius-xl);
 
+  /* For a layer inset 1px inside a chip/control-radius container (e.g. the
+     field fill inside its ring) -- reusing the outer radius on a smaller box
+     mismatches the curvature and shows as an uneven corner. */
+  --radius-chip-inset: calc(var(--radius-chip) - 1px);
+  --radius-control-inset: calc(var(--radius-control) - 1px);
+
   /* ---------- Sizing ----------
      Component sizing scale for fixed-height controls and icons. Lives in the
      shared --spacing- namespace, the same way Radius's semantic roles reuse
@@ -141,8 +147,11 @@ body {
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-enter: cubic-bezier(0, 0, 0.2, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
 
-  --transition-duration-fast: 150ms;
+  --transition-duration-bullet: 50ms;
+  --transition-duration-blitz: 100ms;
+  --transition-duration-rapid: 150ms;
   --transition-duration-normal: 200ms;
   --transition-duration-slow: 300ms;
 }

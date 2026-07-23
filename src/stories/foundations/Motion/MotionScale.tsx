@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react'
 
 const EASINGS = [
-  { name: 'Standard (ease-in-out)', token: '--ease-standard', className: 'ease-standard', formula: 'cubic-bezier(0.2, 0, 0, 1)' },
+  { name: 'Standard', token: '--ease-standard', className: 'ease-standard', formula: 'cubic-bezier(0.2, 0, 0, 1)' },
   { name: 'Enter (ease-out)', token: '--ease-enter', className: 'ease-enter', formula: 'cubic-bezier(0, 0, 0.2, 1)' },
   { name: 'Exit (ease-in)', token: '--ease-exit', className: 'ease-exit', formula: 'cubic-bezier(0.4, 0, 1, 1)' },
+  { name: 'In-out', token: '--ease-in-out', className: 'ease-in-out', formula: 'cubic-bezier(0.42, 0, 0.58, 1)' },
 ] as const
 
 const DURATIONS = [
-  { name: 'Fast', token: '--transition-duration-fast', className: 'duration-fast', value: '150ms' },
+  { name: 'Bullet', token: '--transition-duration-bullet', className: 'duration-bullet', value: '50ms' },
+  { name: 'Blitz', token: '--transition-duration-blitz', className: 'duration-blitz', value: '100ms' },
+  { name: 'Rapid', token: '--transition-duration-rapid', className: 'duration-rapid', value: '150ms' },
   { name: 'Normal', token: '--transition-duration-normal', className: 'duration-normal', value: '200ms' },
   { name: 'Slow', token: '--transition-duration-slow', className: 'duration-slow', value: '300ms' },
 ] as const

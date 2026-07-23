@@ -1,0 +1,12 @@
+@keyframes textarea-ring-sweep {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+.textarea-ring-sweep {
+  animation: textarea-ring-sweep var(--transition-duration-rapid)
+    var(--ease-in-out) forwards;
+}

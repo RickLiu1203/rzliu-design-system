@@ -67,7 +67,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
         aria-busy={isLoading || undefined}
         className={cx(
           "inline-flex items-center justify-center border",
-          "transition-colors duration-fast ease-standard",
+          "transition-colors duration-rapid ease-standard",
           "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           "disabled:opacity-disabled disabled:pointer-events-none",
           VARIANT_CLASSES[variant],
