@@ -92,6 +92,8 @@ body {
     oklch(100% 0.006 85 / 13%)
   );
 
+  --color-surface-selected: light-dark(var(--n-100), var(--n-800));
+
   /* Solid control fills (primary button etc.) — invert of page, still neutral. */
   --color-solid: light-dark(var(--n-950), var(--n-50));
   --color-solid-hover: light-dark(var(--n-800), var(--n-200));
