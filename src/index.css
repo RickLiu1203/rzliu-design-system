@@ -27,8 +27,9 @@ body {
   --spacing: 0.25rem;
 
   /* ---------- Color ----------
-     Warm neutrals in both modes, three foreground contrast tiers, no status
-     colors (success/warning/error/info). Gradient roles are namespaced per
+     Warm neutrals in both modes, three foreground contrast tiers. The one
+     status color is --color-invalid (form validation only); everything else
+     stays black/white/gray by design. Gradient roles are namespaced per
      fruit (-mango, -durian, ...) so multiple fruit palettes can coexist as
      named token sets rather than one global primary/secondary/tertiary.
      Each trio exists for exactly one purpose: a decorative gradient -- never
@@ -61,6 +62,12 @@ body {
 
   /* One border role for all chrome — cards, inputs, dividers, raised panels. */
   --color-border: light-dark(var(--n-200), var(--n-800));
+
+  /* Invalid — the one deliberate exception to "no status colors". Same
+     high-contrast weighting as foreground-high (near-black on light,
+     near-white on dark) but hue-shifted to red so it reads as an error
+     rather than emphasis. Form validation only -- never decorative. */
+  --color-invalid: light-dark(oklch(54% 0.17 25), oklch(76% 0.15 25));
 
   /* Controls — form fields sit slightly inset vs layout surfaces. */
   --color-control: light-dark(var(--n-50), var(--n-950));

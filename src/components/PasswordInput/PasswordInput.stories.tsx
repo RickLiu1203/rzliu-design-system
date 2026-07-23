@@ -16,7 +16,7 @@ const meta = {
     leadingIcon: { control: false, table: { disable: true } },
     invalid: {
       control: 'boolean',
-      description: 'Swaps the border to the high-contrast foreground token. No status colors exist in this system.',
+      description: 'Swaps the border and error text to the --color-invalid token.',
     },
     required: {
       control: 'boolean',

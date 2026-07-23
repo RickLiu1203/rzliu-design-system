@@ -9,9 +9,8 @@ export interface TextareaProps
   extends Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "size"> {
   /** Maps to the sm/md/lg text and padding scale shared with `Input`. */
   size?: TextareaSize;
-  /** Marks the field as failing validation. No status colors exist in this
-   * system, so this swaps the border to the high-contrast foreground token
-   * instead of a red/error hue -- pair it with `errorMessage`. */
+  /** Marks the field as failing validation. Swaps the border and error text
+   * to the `--color-invalid` token -- pair it with `errorMessage`. */
   invalid?: boolean;
   /** Text rendered above the field, linked via `htmlFor`/`id`. */
   label?: ReactNode;
@@ -35,7 +34,7 @@ type BorderState = "neutral" | "focus" | "invalid";
 const RING_COLOR_VAR: Record<BorderState, string> = {
   neutral: "var(--color-control-border)",
   focus: "var(--color-foreground-medium)",
-  invalid: "var(--color-foreground-high)",
+  invalid: "var(--color-invalid)",
 };
 
 const OUTER_RADIUS_CLASSES: Record<TextareaSize, string> = {
@@ -111,7 +110,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         <div
           className={cx(
             "relative w-full",
-            "has-[:disabled]:opacity-disabled has-[:disabled]:pointer-events-none",
+            "has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-disabled",
             OUTER_RADIUS_CLASSES[size],
             className,
           )}
@@ -151,7 +150,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
             id={noteId}
             className={cx(
               "text-sm",
-              errorMessage ? "text-foreground-high" : "text-foreground-low",
+              errorMessage ? "text-invalid" : "text-foreground-low",
             )}
           >
             {errorMessage || helperText}

@@ -25,11 +25,11 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   solid:
-    "border-transparent bg-solid text-solid-foreground hover:bg-solid-hover active:bg-solid-active",
+    "border-transparent bg-solid text-solid-foreground enabled:hover:bg-solid-hover enabled:active:bg-solid-active",
   secondary:
-    "border-border bg-transparent text-foreground-high hover:bg-interactive-hover active:bg-interactive-active",
+    "border-border bg-transparent text-foreground-high enabled:hover:bg-interactive-hover enabled:active:bg-interactive-active",
   ghost:
-    "border-transparent bg-transparent text-foreground-high hover:border-border hover:bg-interactive-hover active:bg-interactive-active",
+    "border-transparent bg-transparent text-foreground-high enabled:hover:border-border enabled:hover:bg-interactive-hover enabled:active:bg-interactive-active",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -75,7 +75,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           "relative inline-flex items-center justify-center whitespace-nowrap border",
           "transition-colors duration-rapid ease-standard",
           "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-          "disabled:opacity-disabled disabled:pointer-events-none",
+          "disabled:cursor-not-allowed disabled:opacity-disabled",
           VARIANT_CLASSES[variant],
           SIZE_CLASSES[size],
           fullWidth && "w-full",

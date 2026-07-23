@@ -5,10 +5,10 @@ import { SemanticTable, GradientTable, GradientSample } from './ColorScale'
 
 # Colors
 
-Warm neutrals in both light and dark mode, three foreground contrast tiers, and no
-status colors (success/warning/error/info) — those were deliberately cut. Values below
-are read live from the real CSS variables, so this page always reflects the actual
-tokens rather than a hardcoded copy of them.
+Warm neutrals in both light and dark mode, three foreground contrast tiers, and a single
+status color — `--color-invalid`, reserved for form validation. No success/warning/info
+colors exist; those were deliberately cut. Values below are read live from the real CSS
+variables, so this page always reflects the actual tokens rather than a hardcoded copy of them.
 
 Tokens use `light-dark()` and follow `prefers-color-scheme` automatically via
 `color-scheme: light dark` on `:root`. The Storybook toolbar Theme control
