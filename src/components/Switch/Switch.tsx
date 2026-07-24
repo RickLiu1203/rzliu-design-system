@@ -14,6 +14,7 @@ import {
   DEFORM_FORCE_ACCEL,
   DEFORM_FORCE_DECEL,
   DEFORM_STIFFNESS,
+  MAX_FRAME_DT,
   MAX_SQUASH,
   MAX_STRETCH,
   PERP_DEFORM_WEIGHT,
@@ -33,7 +34,8 @@ export interface SwitchProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
   "size" | "type"
 > {
-  /** Track/thumb scale, proportioned against the control-sm/md/lg heights. */
+  /** Track/thumb scale and label text size, proportioned against the
+   * control-sm/md/lg heights. */
   size?: SwitchSize;
   /** Text rendered beside the switch, linked via `htmlFor`/`id`. */
   label?: ReactNode;
@@ -47,22 +49,16 @@ const TRACK_SIZE_CLASSES: Record<SwitchSize, string> = {
   lg: "h-7 w-13",
 };
 
-const TRACK_RADIUS_CLASSES: Record<SwitchSize, string> = {
-  sm: "rounded-chip",
-  md: "rounded-control",
-  lg: "rounded-control",
-};
-
-const THUMB_RADIUS_CLASSES: Record<SwitchSize, string> = {
-  sm: "rounded-chip-inset",
-  md: "rounded-control-inset",
-  lg: "rounded-control-inset",
-};
-
 const THUMB_CLASSES: Record<SwitchSize, string> = {
   sm: "size-4",
   md: "size-5",
   lg: "size-6",
+};
+
+const LABEL_TEXT_CLASSES: Record<SwitchSize, string> = {
+  sm: "text-sm",
+  md: "text-base",
+  lg: "text-lg",
 };
 
 export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
@@ -140,7 +136,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
     }
 
     const last = lastTimeRef.current ?? now;
-    const dt = Math.min((now - last) / 1000, 0.032);
+    const dt = Math.min((now - last) / 1000, MAX_FRAME_DT);
     lastTimeRef.current = now;
 
     const p = physicsRef.current;
@@ -225,9 +221,6 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
   const measureRef = useRef(measure);
   measureRef.current = measure;
 
-  // Mount-only: sets up the ResizeObserver once. Kept separate from the
-  // checked/size effect below so toggling the switch doesn't tear down and
-  // recreate the observer on every click.
   useLayoutEffect(() => {
     const trackEl = trackRef.current;
     if (!trackEl) return;
@@ -272,22 +265,20 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
         <span
           aria-hidden="true"
           className={cx(
-            "pointer-events-none absolute inset-0 border border-border bg-control-border",
+            "pointer-events-none absolute inset-0 rounded-full border border-border bg-control-border",
             "transition-colors duration-rapid ease-standard",
             "peer-checked:border-transparent peer-checked:bg-solid",
             "peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background",
             "peer-disabled:opacity-disabled",
-            TRACK_RADIUS_CLASSES[size],
           )}
         />
         <span
           ref={thumbRef}
           aria-hidden="true"
           className={cx(
-            "pointer-events-none absolute top-0.5 left-0.5 border border-border bg-switch-thumb-off peer-checked:bg-raised",
+            "pointer-events-none absolute top-0.5 left-0.5 rounded-full border border-border bg-switch-thumb-off peer-checked:bg-raised",
             "transition-colors duration-rapid ease-standard",
             THUMB_CLASSES[size],
-            THUMB_RADIUS_CLASSES[size],
           )}
           style={{ willChange: "transform", transformOrigin: "0 0" }}
         />
@@ -296,7 +287,8 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
         <label
           htmlFor={switchId}
           className={cx(
-            "text-sm text-foreground-high",
+            "text-foreground-high",
+            LABEL_TEXT_CLASSES[size],
             disabled ? "cursor-not-allowed opacity-disabled" : "cursor-pointer",
           )}
         >

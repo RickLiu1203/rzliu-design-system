@@ -39,6 +39,7 @@ export const PERP_DEFORM_WEIGHT = 0.4;
 export const REST_EPSILON_POS = 0.1;
 export const REST_EPSILON_VEL = 0.4;
 export const REST_EPSILON_DEFORM = 0.002;
+export const MAX_FRAME_DT = 0.032;
 
 export function springStep(
   value: number,
