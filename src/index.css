@@ -103,6 +103,16 @@ body {
   --color-solid-active: light-dark(var(--n-600), var(--n-400));
   --color-solid-foreground: light-dark(var(--n-50), var(--n-950));
 
+  /* Switch thumb, off position — stays the same raised white/black notch in
+     light mode. In dark mode the off-track (--color-control-border, n-800) sits
+     right next to --color-raised (n-850), so the thumb nearly disappears;
+     stepping it up to foreground-medium keeps it visible without touching the
+     light-mode look. */
+  --color-switch-thumb-off: light-dark(
+    var(--color-raised),
+    var(--color-foreground-medium)
+  );
+
   /* Mango: green skin -> gold flesh -> vermillion blush.
      Gradient-only -- do not use these for buttons, borders, or badges. */
   --color-primary-mango: light-dark(
