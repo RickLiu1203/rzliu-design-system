@@ -1,0 +1,55 @@
+@keyframes popover-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.popover-enter {
+  animation: popover-enter var(--transition-duration-blitz) var(--ease-in-out)
+    forwards;
+}
+
+@keyframes popover-exit {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+.popover-exit {
+  animation: popover-exit var(--transition-duration-blitz) var(--ease-in-out)
+    forwards;
+}
+
+@keyframes popover-overlay-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.popover-overlay-enter {
+  animation: popover-overlay-enter var(--transition-duration-blitz)
+    var(--ease-in-out) forwards;
+}
+
+@keyframes popover-overlay-exit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.popover-overlay-exit {
+  animation: popover-overlay-exit var(--transition-duration-blitz)
+    var(--ease-in-out) forwards;
+}

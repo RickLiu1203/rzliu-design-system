@@ -1,6 +1,7 @@
 import { forwardRef, useId, useState } from "react";
 import type { FocusEvent, InputHTMLAttributes, ReactNode } from "react";
 import { Asterisk } from "lucide-react";
+import { cx } from "../../lib/cx";
 import "./Input.css";
 
 export type InputSize = "sm" | "md" | "lg";
@@ -58,10 +59,6 @@ const CONTENT_GAP_CLASSES: Record<InputSize, string> = {
   md: "gap-2",
   lg: "gap-2.5",
 };
-
-function cx(...classes: Array<string | false | undefined>) {
-  return classes.filter(Boolean).join(" ");
-}
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   {

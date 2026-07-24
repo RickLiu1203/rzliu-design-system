@@ -1,6 +1,7 @@
 import { forwardRef, useId, useState } from "react";
 import type { FocusEvent, ReactNode, TextareaHTMLAttributes } from "react";
 import { Asterisk } from "lucide-react";
+import { cx } from "../../lib/cx";
 import "./Textarea.css";
 
 export type TextareaSize = "sm" | "md" | "lg";
@@ -50,10 +51,6 @@ const FIELD_SIZE_CLASSES: Record<TextareaSize, string> = {
   md: "px-4.5 py-2.5 text-base",
   lg: "px-5.5 py-3 text-lg",
 };
-
-function cx(...classes: Array<string | false | undefined>) {
-  return classes.filter(Boolean).join(" ");
-}
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
   function Textarea(

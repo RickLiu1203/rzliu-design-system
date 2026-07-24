@@ -1,6 +1,7 @@
 import { forwardRef } from "react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { Loader2 } from "lucide-react";
+import { cx } from "../../lib/cx";
 
 export type ButtonVariant = "solid" | "secondary" | "ghost";
 export type ButtonSize = "sm" | "md" | "lg";
@@ -27,9 +28,9 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   solid:
     "border-transparent bg-solid text-solid-foreground enabled:hover:bg-solid-hover enabled:active:bg-solid-active",
   secondary:
-    "border-border bg-transparent text-foreground-high enabled:hover:bg-overlay-hover enabled:active:bg-overlay-active",
+    "border-border bg-surface text-foreground-high enabled:hover:inset-shadow-[0_0_0_999px_var(--color-overlay-hover)] enabled:active:inset-shadow-[0_0_0_999px_var(--color-overlay-active)]",
   ghost:
-    "border-transparent bg-transparent text-foreground-high enabled:hover:border-border enabled:hover:bg-overlay-hover enabled:active:bg-overlay-active",
+    "border-transparent bg-transparent text-foreground-high enabled:hover:border-border enabled:hover:inset-shadow-[0_0_0_999px_var(--color-overlay-hover)] enabled:active:inset-shadow-[0_0_0_999px_var(--color-overlay-active)]",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -43,10 +44,6 @@ const CONTENT_GAP_CLASSES: Record<ButtonSize, string> = {
   md: "gap-2",
   lg: "gap-2.5",
 };
-
-function cx(...classes: Array<string | false | undefined>) {
-  return classes.filter(Boolean).join(" ");
-}
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   function Button(
@@ -73,7 +70,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         aria-busy={isLoading || undefined}
         className={cx(
           "relative inline-flex items-center justify-center whitespace-nowrap border",
-          "transition-colors duration-rapid ease-standard",
+          "transition-[color,background-color,border-color,box-shadow] duration-rapid ease-standard",
           "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           "disabled:cursor-not-allowed disabled:opacity-disabled",
           VARIANT_CLASSES[variant],

@@ -1,11 +1,11 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Meta } from "@storybook/addon-docs/blocks";
 import {
   ControlTable,
   InteractiveTable,
   SolidTable,
   FocusDemo,
   DisabledDemo,
-} from './InteractionScale'
+} from "./InteractionScale";
 
 <Meta title="Foundations/Interaction" />
 
@@ -43,16 +43,24 @@ menu items. Solid (filled) controls use the solid ladder instead.
 
 ```css
 /* Ghost / secondary */
-.btn-ghost:hover { background: var(--color-overlay-hover); }
-.btn-ghost:active { background: var(--color-overlay-active); }
+.btn-ghost:hover {
+  background: var(--color-overlay-hover);
+}
+.btn-ghost:active {
+  background: var(--color-overlay-active);
+}
 
 /* Primary solid */
 .btn-solid {
   background: var(--color-solid);
   color: var(--color-solid-foreground);
 }
-.btn-solid:hover { background: var(--color-solid-hover); }
-.btn-solid:active { background: var(--color-solid-active); }
+.btn-solid:hover {
+  background: var(--color-solid-hover);
+}
+.btn-solid:active {
+  background: var(--color-solid-active);
+}
 ```
 
 ## Focus
@@ -67,11 +75,6 @@ Neutral high-contrast ring — never mango or other gradient roles.
   /* ring-2 ring-ring ring-offset-2 ring-offset-background outline-none */
 }
 ```
-
-| Token | Role |
-| --- | --- |
-| `--color-ring` | Focus ring color (`ring-ring`) |
-| offset | `ring-offset-2` against `ring-offset-background` |
 
 ## Disabled
 

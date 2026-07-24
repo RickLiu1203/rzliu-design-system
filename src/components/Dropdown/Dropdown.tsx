@@ -5,6 +5,7 @@ import type {
   ReactNode,
 } from "react";
 import { Asterisk, Check, ChevronDown } from "lucide-react";
+import { cx } from "../../lib/cx";
 import "./Dropdown.css";
 
 export type DropdownSize = "sm" | "md" | "lg";
@@ -99,10 +100,6 @@ const OPTION_RADIUS_CLASSES: Record<DropdownSize, string> = {
   md: "rounded-control-inset",
   lg: "rounded-control-inset",
 };
-
-function cx(...classes: Array<string | false | undefined>) {
-  return classes.filter(Boolean).join(" ");
-}
 
 export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(
   function Dropdown(

@@ -21,6 +21,7 @@ import {
   springStep,
 } from "./springIndicator";
 import type { IndicatorPhysics, IndicatorTarget } from "./springIndicator";
+import { cx } from "../../lib/cx";
 
 export type NavLinksOrientation = "horizontal" | "vertical";
 export type NavLinksSize = "sm" | "md" | "lg";
@@ -83,10 +84,6 @@ const LINK_ORIENTATION_CLASSES: Record<NavLinksOrientation, string> = {
   horizontal: "justify-center",
   vertical: "w-full justify-start",
 };
-
-function cx(...classes: Array<string | false | undefined>) {
-  return classes.filter(Boolean).join(" ");
-}
 
 export const NavLinks = forwardRef<HTMLElement, NavLinksProps>(
   function NavLinks(
@@ -293,13 +290,11 @@ export const NavLinks = forwardRef<HTMLElement, NavLinksProps>(
           return;
         }
 
-        const listRect = listEl.getBoundingClientRect();
-        const activeRect = activeEl.getBoundingClientRect();
         const nextTarget: IndicatorTarget = {
-          top: activeRect.top - listRect.top,
-          left: activeRect.left - listRect.left,
-          width: activeRect.width,
-          height: activeRect.height,
+          top: activeEl.offsetTop,
+          left: activeEl.offsetLeft,
+          width: activeEl.offsetWidth,
+          height: activeEl.offsetHeight,
         };
 
         const isFirst = !hasPositioned.current;
