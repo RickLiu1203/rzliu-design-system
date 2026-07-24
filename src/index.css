@@ -144,9 +144,11 @@ body {
   --spacing-control-lg: 3rem; /* 48px -- hero CTAs, prominent inputs */
 
   /* Full-bleed page chrome (Navbar and similar edge-to-edge rows) insets
-     against this pair instead of ad hoc horizontal/vertical padding per component. */
-  --spacing-page-x: 3rem; /* 48px -- horizontal page inset */
-  --spacing-page-y: 1.5rem; /* 24px -- vertical page inset */
+     against this pair instead of ad hoc horizontal/vertical padding per component.
+     Fluid via clamp() so the inset scales with viewport width instead of jumping
+     at breakpoints -- floors around 375px mobile, reaches its ceiling ~1200px. */
+  --spacing-page-x: clamp(1.5rem, 1rem + 4vw, 8rem); /* 24px -> 64px */
+  --spacing-page-y: clamp(1rem, 0.5rem + 2vw, 2.5rem); /* 16px -> 32px */
 
   /* Icon steps are pinned to the Typography scale (like Radius pins to
      Tailwind's own radius scale above) instead of an independent px ramp --
