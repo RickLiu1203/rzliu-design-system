@@ -91,7 +91,7 @@ export function DepthRules() {
         stronger border.
       </li>
       <li>
-        <strong className="font-medium">Sidebars match the canvas</strong> when possible (
+        <strong className="font-medium">Sidebars match the page</strong> when possible (
         <code className="font-mono text-xs">background</code>), separated by a border — not a
         different surface hue that splits the layout into two worlds.
       </li>

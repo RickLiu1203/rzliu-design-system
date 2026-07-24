@@ -38,7 +38,6 @@ body {
   /* warm neutral primitives -- internal only, not used directly outside this block */
   --n-0: oklch(100% 0.006 85);
   --n-10: oklch(99.5% 0.007 85);
-  --n-20: oklch(99% 0.008 85);
   --n-50: oklch(97% 0.012 85);
   --n-100: oklch(95% 0.016 85);
   --n-200: oklch(89.5% 0.02 85);
