@@ -83,10 +83,10 @@ body {
      raised, control) without per-surface tuning -- the old solid-step tokens
      could silently collide with a surface color (as they did against
      --color-raised) since each was one fixed value. Mixed down from
-     --n-800/--n-100 -- the same primitives --color-surface-selected below
-     resolves to in the opposite mode -- instead of near-zero-chroma
-     black/white, so the wash actually carries the family's warm tint rather
-     than reading as a flat gray next to the selected state. */
+     --n-800/--n-100 -- the dark/light neutral steps, matching the family's
+     warm tint -- instead of near-zero-chroma black/white, so the wash
+     actually reads as part of the palette rather than a flat gray next to
+     the selected state. */
   --color-overlay-hover: light-dark(
     color-mix(in oklch, var(--n-800) 3%, transparent),
     color-mix(in oklch, var(--n-100) 3%, transparent)
@@ -96,7 +96,7 @@ body {
     color-mix(in oklch, var(--n-100) 6%, transparent)
   );
 
-  --color-surface-selected: light-dark(var(--n-100), var(--n-800));
+  --color-surface-selected: light-dark(var(--n-200), var(--n-800));
 
   /* Solid control fills (primary button etc.) — invert of page, still neutral. */
   --color-solid: light-dark(var(--n-950), var(--n-50));

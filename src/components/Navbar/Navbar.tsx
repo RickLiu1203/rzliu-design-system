@@ -33,12 +33,24 @@ export interface NavCtaItem {
 
 type NavStage = "expanded" | "linksCollapsed" | "iconsCollapsed";
 
+export type NavLinksPosition = "center" | "left" | "right";
+
+const GRID_TEMPLATE_CLASSES: Record<NavLinksPosition, string> = {
+  center: "grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]",
+  left: "grid-cols-[auto_auto_minmax(0,1fr)]",
+  right: "grid-cols-[minmax(0,1fr)_auto_auto]",
+};
+
 export interface NavbarProps {
   /** Rendered in the left slot -- typically a wordmark or logo mark. */
   logo: ReactNode;
-  /** Center-aligned navigation links, rendered via NavLinks. Moves into the
-   * menu dropdown once the row no longer has room for them. */
+  /** Navigation links, rendered via NavLinks. Moves into the menu dropdown
+   * once the row no longer has room for them. */
   links: NavLinkItem[];
+  /** Where the link row sits in the expanded layout: centered between the
+   * logo and actions, hugging the logo with a gap, or hugging the actions
+   * with a gap. */
+  linksPosition?: NavLinksPosition;
   /** Right-aligned call-to-action row. Renders as full Buttons, then
    * collapses to icon-only controls once the row no longer has room for
    * the full-size labels. */
@@ -50,7 +62,14 @@ export interface NavbarProps {
 }
 
 export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
-  { logo, links, actions = [], "aria-label": ariaLabel = "Main", className },
+  {
+    logo,
+    links,
+    linksPosition = "center",
+    actions = [],
+    "aria-label": ariaLabel = "Main",
+    className,
+  },
   ref,
 ) {
   const menuId = useId();
@@ -143,7 +162,10 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
     >
       <div
         ref={rowRef}
-        className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-6 px-page-x py-page-y"
+        className={cx(
+          "grid w-full items-center gap-6 px-page-x py-page-y",
+          GRID_TEMPLATE_CLASSES[linksPosition],
+        )}
       >
         <div
           ref={logoRef}

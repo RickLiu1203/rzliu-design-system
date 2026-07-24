@@ -37,11 +37,16 @@ const meta = {
   argTypes: {
     logo: { control: false },
     links: { control: "object" },
+    linksPosition: {
+      control: "inline-radio",
+      options: ["center", "left", "right"],
+    },
     actions: { control: false },
   },
   args: {
     logo: <Logo />,
     links: SAMPLE_LINKS,
+    linksPosition: "center",
     actions: SAMPLE_ACTIONS,
   },
 } satisfies Meta<StoryArgs>;
@@ -50,3 +55,11 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+
+export const LinksLeft: Story = {
+  args: { linksPosition: "left" },
+};
+
+export const LinksRight: Story = {
+  args: { linksPosition: "right" },
+};
