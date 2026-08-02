@@ -1,0 +1,45 @@
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% / var(--marquee-repeat-count, 2)));
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll var(--marquee-duration, 0s) linear infinite;
+  will-change: transform;
+}
+
+.marquee-track[data-direction="right"] {
+  animation-direction: reverse;
+}
+
+.marquee-fade {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black var(--marquee-fade-width, 0%),
+    black calc(100% - var(--marquee-fade-width, 0%)),
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black var(--marquee-fade-width, 0%),
+    black calc(100% - var(--marquee-fade-width, 0%)),
+    transparent
+  );
+}
+
+.marquee-wrapper[data-pause-on-hover="true"]:hover .marquee-track,
+.marquee-wrapper[data-pause-on-hover="true"]:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
