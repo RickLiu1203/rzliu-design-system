@@ -204,4 +204,9 @@ body {
   --transition-duration-rapid: 150ms;
   --transition-duration-normal: 200ms;
   --transition-duration-slow: 300ms;
+
+  --spring-press-stiffness: 300;
+  --spring-press-damping: 26;
+  --spring-press-squash-depth: 0.03;
+  --spring-press-bulge-depth: 0.055;
 }

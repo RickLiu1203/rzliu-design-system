@@ -2,17 +2,14 @@ import { useCallback, useLayoutEffect, useRef } from "react";
 import type { ForwardedRef } from "react";
 import {
   createPressPhysics,
+  getSpringConstants,
   MAX_FRAME_DT,
-  PRESS_DAMPING,
-  PRESS_STIFFNESS,
   prefersReducedMotion,
   REST_EPSILON_SQUASH,
   REST_EPSILON_VEL,
   springStep,
-  SQUASH_DEPTH,
-  BULGE_DEPTH,
 } from "./pressPhysics";
-import type { PressPhysics } from "./pressPhysics";
+import type { PressPhysics, SpringConstants } from "./pressPhysics";
 
 export function usePressBounce<T extends HTMLElement>(
   forwardedRef: ForwardedRef<T>,
@@ -37,15 +34,15 @@ export function usePressBounce<T extends HTMLElement>(
     [forwardedRef],
   );
 
-  const applyTransform = (el: T, squash: number) => {
+  const applyTransform = (el: T, squash: number, spring: SpringConstants) => {
     if (squash === 0) {
       el.style.transform = "";
       el.style.willChange = "";
       return;
     }
     el.style.willChange = "transform";
-    const scaleY = 1 - squash * SQUASH_DEPTH * intensity;
-    const scaleX = 1 + squash * BULGE_DEPTH * intensity;
+    const scaleY = 1 - squash * spring.squashDepth * intensity;
+    const scaleX = 1 + squash * spring.bulgeDepth * intensity;
     el.style.transform = `scale(${scaleX}, ${scaleY})`;
   };
 
@@ -68,13 +65,14 @@ export function usePressBounce<T extends HTMLElement>(
     const dt = Math.min((now - last) / 1000, MAX_FRAME_DT);
     lastTimeRef.current = now;
 
+    const spring = getSpringConstants();
     const p = physicsRef.current;
     [p.squash, p.squashV] = springStep(
       p.squash,
       p.squashV,
       targetRef.current,
-      PRESS_STIFFNESS,
-      PRESS_DAMPING,
+      spring.stiffness,
+      spring.damping,
       dt,
     );
 
@@ -86,11 +84,11 @@ export function usePressBounce<T extends HTMLElement>(
     if (atRest) {
       p.squash = 0;
       p.squashV = 0;
-      applyTransform(el, 0);
+      applyTransform(el, 0, spring);
       rafRef.current = null;
       lastTimeRef.current = null;
     } else {
-      applyTransform(el, p.squash);
+      applyTransform(el, p.squash, spring);
       rafRef.current = requestAnimationFrame(tick);
     }
   };
