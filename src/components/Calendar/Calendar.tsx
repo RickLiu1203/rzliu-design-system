@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useId, useRef, useState } from "react";
+import { forwardRef, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cx } from "../../lib/cx";
@@ -22,6 +22,18 @@ import {
   startOfDay,
   toDateKey,
 } from "./calendarDateMath";
+import {
+  createSlidePhysics,
+  MAX_FRAME_DT,
+  OPACITY_DIP,
+  POSITION_DAMPING,
+  POSITION_STIFFNESS,
+  prefersReducedMotion,
+  REST_EPSILON_POS,
+  REST_EPSILON_VEL,
+  SLIDE_DEPTH,
+  springStep,
+} from "./calendarSlidePhysics";
 
 export type CalendarSize = "sm" | "md" | "lg";
 
@@ -220,6 +232,86 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
   const dayButtonRefs = useRef(new Map<string, HTMLButtonElement>());
   const shouldFocusRef = useRef(false);
 
+  const slideElRef = useRef<HTMLDivElement | null>(null);
+  const slidePhysicsRef = useRef(createSlidePhysics());
+  const slideRafRef = useRef<number | null>(null);
+  const slideLastTimeRef = useRef<number | null>(null);
+
+  const stopSlideLoop = () => {
+    if (slideRafRef.current != null) {
+      cancelAnimationFrame(slideRafRef.current);
+      slideRafRef.current = null;
+    }
+    slideLastTimeRef.current = null;
+  };
+
+  const applySlideStyles = (el: HTMLDivElement, x: number) => {
+    const settledFraction = 1 - Math.min(Math.abs(x) / SLIDE_DEPTH, 1);
+    el.style.transform = `translateX(${x}px)`;
+    el.style.opacity = String(1 - OPACITY_DIP * (1 - settledFraction));
+  };
+
+  const tickSlide = (now: number) => {
+    const el = slideElRef.current;
+    if (!el) {
+      slideRafRef.current = null;
+      return;
+    }
+
+    const last = slideLastTimeRef.current ?? now;
+    const dt = Math.min((now - last) / 1000, MAX_FRAME_DT);
+    slideLastTimeRef.current = now;
+
+    const p = slidePhysicsRef.current;
+    [p.x, p.xV] = springStep(p.x, p.xV, 0, POSITION_STIFFNESS, POSITION_DAMPING, dt);
+
+    const atRest = Math.abs(p.x) < REST_EPSILON_POS && Math.abs(p.xV) < REST_EPSILON_VEL;
+    if (atRest) {
+      p.x = 0;
+      p.xV = 0;
+      el.style.transform = "";
+      el.style.opacity = "";
+      el.style.willChange = "";
+      slideRafRef.current = null;
+      slideLastTimeRef.current = null;
+    } else {
+      applySlideStyles(el, p.x);
+      slideRafRef.current = requestAnimationFrame(tickSlide);
+    }
+  };
+
+  const startSlideLoopIfNeeded = () => {
+    if (slideRafRef.current == null) {
+      slideLastTimeRef.current = null;
+      slideRafRef.current = requestAnimationFrame(tickSlide);
+    }
+  };
+
+  const launchSlide = (direction: 1 | -1) => {
+    const el = slideElRef.current;
+    if (!el || prefersReducedMotion()) return;
+    const p = slidePhysicsRef.current;
+    p.x = direction * SLIDE_DEPTH;
+    p.xV = 0;
+    el.style.willChange = "transform, opacity";
+    applySlideStyles(el, p.x);
+    startSlideLoopIfNeeded();
+  };
+
+  useLayoutEffect(() => {
+    stopSlideLoop();
+    const p = slidePhysicsRef.current;
+    p.x = 0;
+    p.xV = 0;
+    if (slideElRef.current) {
+      slideElRef.current.style.transform = "";
+      slideElRef.current.style.opacity = "";
+      slideElRef.current.style.willChange = "";
+    }
+  }, [view]);
+
+  useLayoutEffect(() => stopSlideLoop, []);
+
   useEffect(() => {
     const year = focusedDate.getFullYear();
     const month = focusedDate.getMonth();
@@ -254,12 +346,14 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
     if (view === "days") goToPreviousMonth();
     else if (view === "months") setVisibleMonth((current) => ({ ...current, year: current.year - 1 }));
     else setYearRangeStart((start) => start - 12);
+    launchSlide(-1);
   };
 
   const goToNextPeriod = () => {
     if (view === "days") goToNextMonth();
     else if (view === "months") setVisibleMonth((current) => ({ ...current, year: current.year + 1 }));
     else setYearRangeStart((start) => start + 12);
+    launchSlide(1);
   };
 
   const openMonthsView = () => {
@@ -470,7 +564,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
 
     cells.push(
       <button
-        key={day}
+        key={toDateKey(cellDate)}
         type="button"
         role="gridcell"
         ref={(node) => {
@@ -693,6 +787,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
           </div>
 
           <div
+            ref={slideElRef}
             role="grid"
             aria-label={monthLabel}
             onKeyDown={handleGridKeyDown}
@@ -715,6 +810,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
       {view === "months" && (
         <div
           key="months"
+          ref={slideElRef}
           role="grid"
           aria-label={headerLabel}
           onKeyDown={handlePickerKeyDown}
@@ -731,6 +827,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
       {view === "years" && (
         <div
           key="years"
+          ref={slideElRef}
           role="grid"
           aria-label={headerLabel}
           onKeyDown={handlePickerKeyDown}
