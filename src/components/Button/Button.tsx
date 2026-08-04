@@ -45,8 +45,6 @@ const CONTENT_GAP_CLASSES: Record<ButtonSize, string> = {
   lg: "gap-2.5",
 };
 
-/** Scales the press-bounce squash/bulge so smaller controls read snappier
- * and larger ones feel a touch more substantial rather than sluggish. */
 const PRESS_INTENSITY: Record<ButtonSize, number> = {
   sm: 1.15,
   md: 1,
@@ -103,7 +101,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           onPointerCancel?.(event);
         }}
         className={cx(
-          "relative inline-flex items-center justify-center whitespace-nowrap border will-change-transform",
+          "relative inline-flex items-center justify-center whitespace-nowrap border",
           "transition-[color,background-color,border-color,box-shadow] duration-rapid ease-standard",
           "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           "disabled:cursor-not-allowed disabled:opacity-disabled",

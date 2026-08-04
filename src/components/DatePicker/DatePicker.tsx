@@ -42,9 +42,6 @@ export interface DatePickerProps {
   errorMessage?: ReactNode;
   /** Marks the field as required and appends a `*` to `label`. */
   required?: boolean;
-  /** Stretches the field to fill its container's width. Defaults to hugging
-   * its own content (icon + placeholder/value text). */
-  fullWidth?: boolean;
   /** Disables the trigger and prevents the calendar from opening. */
   disabled?: boolean;
   /** Shown in the field when no date is selected. */
@@ -105,7 +102,6 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
       helperText,
       errorMessage,
       required = false,
-      fullWidth = false,
       disabled = false,
       placeholder = "Select a date",
       className,
@@ -151,7 +147,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
     };
 
     return (
-      <div className={cx("flex flex-col gap-1", fullWidth && "w-full")}>
+      <div className="flex w-full flex-col gap-1">
         {label && (
           <label
             htmlFor={fieldId}
@@ -167,7 +163,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
           </label>
         )}
         <Popover
-          wrapperClassName={cx(fullWidth && "w-full")}
+          wrapperClassName="w-full"
           open={isOpen}
           onOpenChange={(next) => {
             if (!disabled) setIsOpen(next);
@@ -176,8 +172,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
           trigger={
             <div
               className={cx(
-                "relative",
-                fullWidth && "w-full",
+                "relative w-full",
                 "has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-disabled",
                 OUTER_SIZE_CLASSES[size],
                 className,
@@ -197,7 +192,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
               />
               <div
                 className={cx(
-                  "relative m-px flex h-[calc(100%-2px)] items-center bg-surface",
+                  "absolute inset-px flex items-center bg-surface",
                   INNER_SIZE_CLASSES[size],
                   CONTENT_GAP_CLASSES[size],
                 )}

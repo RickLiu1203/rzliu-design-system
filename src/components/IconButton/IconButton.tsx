@@ -42,8 +42,6 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
   lg: "h-control-lg w-control-lg rounded-control [&_svg]:size-icon-lg",
 };
 
-/** Scales the press-bounce squash/bulge so smaller controls read snappier
- * and larger ones feel a touch more substantial rather than sluggish. */
 const PRESS_INTENSITY: Record<ButtonSize, number> = {
   sm: 1.15,
   md: 1,
@@ -97,7 +95,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
           onPointerCancel?.(event);
         }}
         className={cx(
-          "inline-flex items-center justify-center border will-change-transform",
+          "inline-flex items-center justify-center border",
           "transition-[color,background-color,border-color,box-shadow] duration-rapid ease-standard",
           "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           "disabled:cursor-not-allowed disabled:opacity-disabled",

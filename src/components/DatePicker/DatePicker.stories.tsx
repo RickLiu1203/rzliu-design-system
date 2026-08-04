@@ -124,10 +124,6 @@ const meta = {
       control: 'boolean',
       description: 'Marks the field as required and appends a * to the label.',
     },
-    fullWidth: {
-      control: 'boolean',
-      description: 'Stretches the field to fill its container. Defaults to hugging its content.',
-    },
     disabled: {
       control: 'boolean',
     },
@@ -151,7 +147,6 @@ const meta = {
     size: 'md',
     invalid: false,
     required: false,
-    fullWidth: false,
     disabled: false,
     placeholder: 'Select a date...',
     label: 'Label',

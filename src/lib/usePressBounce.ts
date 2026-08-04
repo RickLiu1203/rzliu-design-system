@@ -17,8 +17,6 @@ import type { PressPhysics } from "./pressPhysics";
 export function usePressBounce<T extends HTMLElement>(
   forwardedRef: ForwardedRef<T>,
   disabled?: boolean,
-  /** Multiplies SQUASH_DEPTH/BULGE_DEPTH so callers can scale the effect
-   * per control size. */
   intensity = 1,
 ) {
   const elRef = useRef<T | null>(null);
@@ -42,8 +40,10 @@ export function usePressBounce<T extends HTMLElement>(
   const applyTransform = (el: T, squash: number) => {
     if (squash === 0) {
       el.style.transform = "";
+      el.style.willChange = "";
       return;
     }
+    el.style.willChange = "transform";
     const scaleY = 1 - squash * SQUASH_DEPTH * intensity;
     const scaleX = 1 + squash * BULGE_DEPTH * intensity;
     el.style.transform = `scale(${scaleX}, ${scaleY})`;
