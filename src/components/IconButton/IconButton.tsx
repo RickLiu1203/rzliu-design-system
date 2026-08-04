@@ -31,7 +31,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   solid:
     "border-transparent bg-solid text-solid-foreground enabled:hover:bg-solid-hover enabled:active:bg-solid-active",
   secondary:
-    "border-border bg-surface text-foreground-high enabled:hover:inset-shadow-[0_0_0_999px_var(--color-overlay-hover)] enabled:active:inset-shadow-[0_0_0_999px_var(--color-overlay-active)]",
+    "border-border bg-transparent text-foreground-high enabled:hover:inset-shadow-[0_0_0_999px_var(--color-overlay-hover)] enabled:active:inset-shadow-[0_0_0_999px_var(--color-overlay-active)]",
   ghost:
     "border-transparent bg-transparent text-foreground-high enabled:hover:border-border enabled:hover:inset-shadow-[0_0_0_999px_var(--color-overlay-hover)] enabled:active:inset-shadow-[0_0_0_999px_var(--color-overlay-active)]",
 };

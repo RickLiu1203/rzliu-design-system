@@ -1,0 +1,12 @@
+@keyframes datepicker-ring-sweep {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+.datepicker-ring-sweep {
+  animation: datepicker-ring-sweep var(--transition-duration-rapid)
+    var(--ease-in-out) forwards;
+}
