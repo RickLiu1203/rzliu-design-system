@@ -13,8 +13,8 @@ const meta = {
   argTypes: {
     size: {
       control: 'inline-radio',
-      options: ['sm', 'md', 'lg'],
-      description: 'sm = 20px track · md = 24px track · lg = 28px track',
+      options: ['sm', 'md'],
+      description: 'sm = 20px track (compact) · md = 24px track (standard)',
     },
     label: {
       control: 'text',
@@ -47,7 +47,6 @@ export const AllSizes: Story = {
     <div className="flex items-center gap-6">
       <Switch size="sm" label="Compact" defaultChecked />
       <Switch size="md" label="Standard" defaultChecked />
-      <Switch size="lg" label="Large" defaultChecked />
     </div>
   ),
 }

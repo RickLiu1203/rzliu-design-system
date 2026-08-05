@@ -14,8 +14,8 @@ const meta = {
   argTypes: {
     size: {
       control: 'inline-radio',
-      options: ['sm', 'md', 'lg'],
-      description: 'sm = 16px ring · md = 20px ring · lg = 24px ring',
+      options: ['sm', 'md'],
+      description: 'sm = 16px ring (compact) · md = 20px ring (standard)',
     },
     label: {
       control: 'text',
@@ -76,7 +76,6 @@ export const AllSizes: Story = {
     <div className="flex items-center gap-6">
       <Radio size="sm" name="sizes" label="Compact" defaultChecked />
       <Radio size="md" name="sizes" label="Standard" defaultChecked />
-      <Radio size="lg" name="sizes" label="Large" defaultChecked />
     </div>
   ),
 }

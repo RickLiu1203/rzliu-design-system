@@ -13,7 +13,7 @@ import {
 } from "./radioPhysics";
 import type { DotPhysics } from "./radioPhysics";
 
-export type RadioSize = "sm" | "md" | "lg";
+export type RadioSize = "sm" | "md";
 
 export interface RadioProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
@@ -31,19 +31,16 @@ export interface RadioProps extends Omit<
 const RING_SIZE_CLASSES: Record<RadioSize, string> = {
   sm: "size-4",
   md: "size-5",
-  lg: "size-6",
 };
 
 const DOT_SIZE_CLASSES: Record<RadioSize, string> = {
   sm: "size-1.5",
   md: "size-2",
-  lg: "size-2.5",
 };
 
 const LABEL_TEXT_CLASSES: Record<RadioSize, string> = {
   sm: "text-sm",
   md: "text-base",
-  lg: "text-lg",
 };
 
 export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(

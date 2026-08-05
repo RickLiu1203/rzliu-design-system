@@ -28,7 +28,7 @@ import {
 } from "./switchPhysics";
 import type { ThumbPhysics } from "./switchPhysics";
 
-export type SwitchSize = "sm" | "md" | "lg";
+export type SwitchSize = "sm" | "md";
 
 export interface SwitchProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
@@ -46,19 +46,16 @@ export interface SwitchProps extends Omit<
 const TRACK_SIZE_CLASSES: Record<SwitchSize, string> = {
   sm: "h-5 w-9",
   md: "h-6 w-11",
-  lg: "h-7 w-13",
 };
 
 const THUMB_CLASSES: Record<SwitchSize, string> = {
   sm: "size-4",
   md: "size-5",
-  lg: "size-6",
 };
 
 const LABEL_TEXT_CLASSES: Record<SwitchSize, string> = {
   sm: "text-sm",
   md: "text-base",
-  lg: "text-lg",
 };
 
 export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
