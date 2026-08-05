@@ -45,8 +45,9 @@ export interface NavbarProps {
   /** Rendered in the left slot -- typically a wordmark or logo mark. */
   logo: ReactNode;
   /** Navigation links, rendered via NavLinks. Moves into the menu dropdown
-   * once the row no longer has room for them. */
-  links: NavLinkItem[];
+   * once the row no longer has room for them. Omit entirely for a
+   * logo + actions navbar with no link row. */
+  links?: NavLinkItem[];
   /** Where the link row sits in the expanded layout: centered between the
    * logo and actions, hugging the logo with a gap, or hugging the actions
    * with a gap. */
@@ -64,7 +65,7 @@ export interface NavbarProps {
 export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
   {
     logo,
-    links,
+    links = [],
     linksPosition = "center",
     actions = [],
     "aria-label": ariaLabel = "Main",
@@ -73,6 +74,7 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
   ref,
 ) {
   const menuId = useId();
+  const hasLinks = links.length > 0;
   const [stage, setStage] = useState<NavStage>("expanded");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -128,6 +130,12 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
       const actionsFullWidth = actionsFullClone.getBoundingClientRect().width;
       const menuWidth = menuClone.getBoundingClientRect().width;
 
+      if (!hasLinks) {
+        const expandedNeeds = logoWidth + rowGap + actionsFullWidth;
+        setStage(expandedNeeds <= available ? "expanded" : "iconsCollapsed");
+        return;
+      }
+
       const expandedNeeds =
         logoWidth + rowGap + linksWidth + rowGap + actionsFullWidth;
       const linksCollapsedNeeds =
@@ -148,7 +156,7 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
     document.fonts?.ready.then(measure).catch(() => {});
 
     return () => observer.disconnect();
-  }, [navSignature]);
+  }, [navSignature, hasLinks]);
 
   useEffect(() => {
     if (stage === "expanded") setIsMenuOpen(false);
@@ -174,7 +182,7 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
           {logo}
         </div>
 
-        {stage === "expanded" && (
+        {hasLinks && stage === "expanded" && (
           <NavLinks
             links={links}
             orientation="horizontal"
@@ -212,7 +220,7 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
               />
             ))}
 
-          {stage !== "expanded" && (
+          {hasLinks && stage !== "expanded" && (
             <Popover
               id={menuId}
               placement="bottom"

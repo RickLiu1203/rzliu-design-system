@@ -63,3 +63,7 @@ export const LinksLeft: Story = {
 export const LinksRight: Story = {
   args: { linksPosition: "right" },
 };
+
+export const NoLinks: Story = {
+  args: { links: [] },
+};
