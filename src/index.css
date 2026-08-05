@@ -27,9 +27,10 @@ body {
   --spacing: 0.25rem;
 
   /* ---------- Color ----------
-     Warm neutrals in both modes, three foreground contrast tiers. The one
-     status color is --color-invalid (form validation only); everything else
-     stays black/white/gray by design. Gradient roles are namespaced per
+     Warm neutrals in both modes, three foreground contrast tiers. The two
+     status colors are --color-error (form validation, destructive) and
+     --color-success (confirmations, toasts); everything else stays
+     black/white/gray by design. Gradient roles are namespaced per
      fruit (-mango, -durian, ...) so multiple fruit palettes can coexist as
      named token sets rather than one global primary/secondary/tertiary.
      Each trio exists for exactly one purpose: a decorative gradient -- never
@@ -65,11 +66,13 @@ body {
   /* One border role for all chrome — cards, inputs, dividers, raised panels. */
   --color-border: light-dark(var(--n-200), var(--n-800));
 
-  /* Invalid — the one deliberate exception to "no status colors". Same
+  /* Error/success — the deliberate exceptions to "no status colors". Same
      high-contrast weighting as foreground-high (near-black on light,
-     near-white on dark) but hue-shifted to red so it reads as an error
-     rather than emphasis. Form validation only -- never decorative. */
-  --color-invalid: light-dark(oklch(54% 0.17 25), oklch(76% 0.15 25));
+     near-white on dark) but hue-shifted so each reads as its status rather
+     than emphasis. Error: form validation, destructive actions. Success:
+     confirmations, toasts. Never decorative. */
+  --color-error: light-dark(oklch(54% 0.17 25), oklch(76% 0.15 25));
+  --color-success: light-dark(oklch(54% 0.14 152), oklch(76% 0.16 152));
 
   /* Controls — form fields sit slightly inset vs layout surfaces. */
   --color-control: light-dark(var(--n-50), var(--n-950));

@@ -118,7 +118,7 @@ const meta = {
     presets: { control: false, table: { disable: true } },
     invalid: {
       control: 'boolean',
-      description: 'Swaps the border and error text to the --color-invalid token.',
+      description: 'Swaps the border and error text to the --color-error token.',
     },
     required: {
       control: 'boolean',

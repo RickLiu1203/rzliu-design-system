@@ -7,7 +7,8 @@ const SEMANTIC = [
   { name: 'Foreground — medium', token: '--color-foreground-medium', className: 'bg-foreground-medium' },
   { name: 'Foreground — low', token: '--color-foreground-low', className: 'bg-foreground-low' },
   { name: 'Border', token: '--color-border', className: 'bg-border' },
-  { name: 'Invalid', token: '--color-invalid', className: 'bg-invalid' },
+  { name: 'Error', token: '--color-error', className: 'bg-error' },
+  { name: 'Success', token: '--color-success', className: 'bg-success' },
 ] as const
 
 const FRUITS = {
