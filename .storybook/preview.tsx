@@ -54,6 +54,7 @@ const preview: Preview = {
             'Typography',
             'Spacing',
             'Sizing',
+            'Charts',
             'Iconography',
             'Borders',
             'Depth',

@@ -1,0 +1,26 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { StrokeWidthTable } from './ChartsScale'
+
+<Meta title="Foundations/Charts" />
+
+# Charts
+
+Line weight for chart marks — Sparkline today, future line/area charts reuse
+the same scale. Independent of [Sizing](?path=/docs/foundations-sizing--docs)'s
+control/icon ladder: charts draw their own marks rather than sizing a fixed
+box, so stroke width gets its own scale.
+
+Chart marks stay strictly monochrome — `currentColor`, sourced from
+[Colors](?path=/docs/foundations-colors--docs)'s foreground tiers. The mango
+gradient trio is decorative-only and never appears on a chart mark; see
+[Borders](?path=/docs/foundations-borders--docs) for that rule.
+
+## Stroke widths
+
+<StrokeWidthTable />
+
+```css
+.chart-line {
+  stroke-width: var(--chart-stroke-md);
+}
+```

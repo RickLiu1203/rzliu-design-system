@@ -176,7 +176,9 @@ body {
   /* Icon steps are pinned to the Typography scale (like Radius pins to
      Tailwind's own radius scale above) instead of an independent px ramp --
      an icon next to text always lands on that text's exact type-scale step. */
-  --spacing-icon-xs: var(--text-xs); /* 12px -- pairs with control-xs/text-2xs */
+  --spacing-icon-xs: var(
+    --text-xs
+  ); /* 12px -- pairs with control-xs/text-2xs */
   --spacing-icon-sm: var(--text-sm); /* 14px -- pairs with control-sm/text-sm */
   --spacing-icon-md: var(
     --text-base
@@ -213,4 +215,13 @@ body {
   --spring-press-damping: 26;
   --spring-press-squash-depth: 0.03;
   --spring-press-bulge-depth: 0.055;
+
+  /* ---------- Charts ----------
+     Stroke-width scale for line-based chart marks (Sparkline today, future
+     line/area charts reuse it). Its own ladder rather than reusing Sizing's
+     control/icon scale -- charts draw their own marks, not a sized box.
+     Referenced via var() on the chart mark itself, not a Tailwind utility. */
+  --chart-stroke-sm: 1.5px;
+  --chart-stroke-md: 2.5px;
+  --chart-stroke-lg: 3.5px;
 }

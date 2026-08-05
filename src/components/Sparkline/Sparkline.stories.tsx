@@ -42,12 +42,27 @@ const meta = {
       control: 'boolean',
       description: 'Marks the last data point.',
     },
+    interactive: {
+      control: 'boolean',
+      description: 'Shows a crosshair + value tooltip that follow the pointer.',
+    },
+    animate: {
+      control: 'boolean',
+      description: 'Draws the line in on mount. Plays once per mount -- revisit the story to replay.',
+    },
+    'aria-label': {
+      control: 'text',
+      description: 'Accessible name. Renders decorative (aria-hidden) when omitted.',
+    },
   },
   args: {
     datasetName: 'uptrend',
     strokeWidth: 'md',
     showArea: true,
     showEndDot: true,
+    interactive: true,
+    animate: true,
+    'aria-label': 'Revenue trend, last 10 days',
   },
   render: ({ datasetName, ...args }) => (
     <Sparkline {...args} data={[...DATASETS[datasetName]]} className="h-16 w-56" />
@@ -59,14 +74,40 @@ type Story = StoryObj<typeof meta>
 
 export const Playground: Story = {}
 
+export const Entrance: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <Sparkline
+      data={[...DATASETS.volatile]}
+      showArea
+      showEndDot
+      animate
+      className="h-24 w-96"
+    />
+  ),
+}
+
+export const Hover: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <Sparkline
+      data={[...DATASETS.volatile]}
+      showArea
+      showEndDot
+      interactive
+      className="h-24 w-96"
+    />
+  ),
+}
+
 export const Trends: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div className="flex items-center gap-8">
-      <Sparkline data={[...DATASETS.uptrend]} showArea showEndDot className="h-10 w-32" />
-      <Sparkline data={[...DATASETS.downtrend]} showArea showEndDot className="h-10 w-32" />
-      <Sparkline data={[...DATASETS.volatile]} showArea showEndDot className="h-10 w-32" />
-      <Sparkline data={[...DATASETS.flat]} showArea showEndDot className="h-10 w-32" />
+      <Sparkline data={[...DATASETS.uptrend]} showArea showEndDot interactive className="h-10 w-32" />
+      <Sparkline data={[...DATASETS.downtrend]} showArea showEndDot interactive className="h-10 w-32" />
+      <Sparkline data={[...DATASETS.volatile]} showArea showEndDot interactive className="h-10 w-32" />
+      <Sparkline data={[...DATASETS.flat]} showArea showEndDot interactive className="h-10 w-32" />
     </div>
   ),
 }
