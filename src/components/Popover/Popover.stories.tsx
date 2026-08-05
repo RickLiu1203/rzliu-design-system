@@ -180,7 +180,7 @@ function CustomCloseDemo() {
 const ALIGNS: PopoverAlign[] = ["start", "center", "end"];
 
 const meta = {
-  title: "Components/Popover",
+  title: "General/Popover",
   component: Popover,
   parameters: {
     layout: "centered",

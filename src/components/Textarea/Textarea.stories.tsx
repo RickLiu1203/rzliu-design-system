@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Textarea } from './Textarea'
 
 const meta = {
-  title: 'Components/Textarea',
+  title: 'General/Textarea',
   component: Textarea,
   parameters: {
     layout: 'centered',

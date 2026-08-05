@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { PasswordInput } from './PasswordInput'
 
 const meta = {
-  title: 'Components/PasswordInput',
+  title: 'General/PasswordInput',
   component: PasswordInput,
   parameters: {
     layout: 'centered',

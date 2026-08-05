@@ -35,7 +35,7 @@ const SAMPLE_LINKS: NavLinkItem[] = [
 type StoryArgs = ComponentProps<typeof NavLinks>
 
 const meta = {
-  title: 'Components/NavLinks',
+  title: 'General/NavLinks',
   component: NavLinks,
   parameters: {
     layout: 'centered',

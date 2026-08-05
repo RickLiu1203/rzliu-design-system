@@ -22,7 +22,7 @@ function TagPlayground({ leadingIconName, ...args }: StoryArgs) {
 }
 
 const meta = {
-  title: 'Components/Tag',
+  title: 'General/Tag',
   component: Tag,
   parameters: {
     layout: 'centered',

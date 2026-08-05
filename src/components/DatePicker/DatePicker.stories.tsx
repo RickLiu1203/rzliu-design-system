@@ -98,7 +98,7 @@ function RequiredDemo() {
 }
 
 const meta = {
-  title: 'Components/DatePicker',
+  title: 'General/DatePicker',
   component: DatePicker,
   parameters: {
     layout: 'centered',

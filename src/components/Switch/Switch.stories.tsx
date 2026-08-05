@@ -5,7 +5,7 @@ import { Switch } from './Switch'
 type StoryArgs = ComponentProps<typeof Switch>
 
 const meta = {
-  title: 'Components/Switch',
+  title: 'General/Switch',
   component: Switch,
   parameters: {
     layout: 'centered',

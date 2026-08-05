@@ -18,7 +18,7 @@ interface StoryArgs extends ComponentProps<typeof Input> {
 }
 
 const meta = {
-  title: 'Components/Input',
+  title: 'General/Input',
   component: Input,
   parameters: {
     layout: 'centered',

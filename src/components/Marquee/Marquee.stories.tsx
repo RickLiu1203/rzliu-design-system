@@ -13,7 +13,7 @@ interface Product {
 const TypedMarquee = Marquee<Product>
 
 const meta = {
-  title: 'Components/Marquee',
+  title: 'General/Marquee',
   component: TypedMarquee,
   parameters: {
     layout: 'centered',

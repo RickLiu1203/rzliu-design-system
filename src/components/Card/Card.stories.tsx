@@ -5,7 +5,7 @@ import { Button } from '../Button/Button'
 import { IconButton } from '../IconButton/IconButton'
 
 const meta = {
-  title: 'Components/Card',
+  title: 'General/Card',
   component: Card,
   parameters: {
     layout: 'centered',

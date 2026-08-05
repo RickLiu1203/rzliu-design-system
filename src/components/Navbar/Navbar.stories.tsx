@@ -29,7 +29,7 @@ function Logo() {
 type StoryArgs = ComponentProps<typeof Navbar>;
 
 const meta = {
-  title: "Components/Navbar",
+  title: "General/Navbar",
   component: Navbar,
   parameters: {
     layout: "fullscreen",

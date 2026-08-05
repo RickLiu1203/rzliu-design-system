@@ -6,7 +6,7 @@ import { Radio } from './Radio'
 type StoryArgs = ComponentProps<typeof Radio>
 
 const meta = {
-  title: 'Components/Radio',
+  title: 'General/Radio',
   component: Radio,
   parameters: {
     layout: 'centered',

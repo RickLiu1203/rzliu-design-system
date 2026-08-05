@@ -19,7 +19,7 @@ interface StoryArgs extends ComponentProps<typeof IconButton> {
 }
 
 const meta = {
-  title: 'Components/IconButton',
+  title: 'General/IconButton',
   component: IconButton,
   parameters: {
     layout: 'centered',

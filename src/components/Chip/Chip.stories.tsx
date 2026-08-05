@@ -34,7 +34,7 @@ function ChipPlayground({ leadingIconName, dismissible, selected, ...args }: Sto
 }
 
 const meta = {
-  title: 'Components/Chip',
+  title: 'General/Chip',
   component: Chip,
   parameters: {
     layout: 'centered',

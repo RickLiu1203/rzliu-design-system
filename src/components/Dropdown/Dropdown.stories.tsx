@@ -86,7 +86,7 @@ function RequiredDemo() {
 }
 
 const meta = {
-  title: 'Components/Dropdown',
+  title: 'General/Dropdown',
   component: Dropdown,
   parameters: {
     layout: 'centered',

@@ -74,7 +74,7 @@ function WithPresetsDemo() {
 }
 
 const meta = {
-  title: 'Components/Calendar',
+  title: 'General/Calendar',
   component: Calendar,
   parameters: {
     layout: 'centered',
