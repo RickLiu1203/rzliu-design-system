@@ -5,14 +5,15 @@ import { cx } from "../../lib/cx";
 import { usePressBounce } from "../../lib/usePressBounce";
 import "./Chip.css";
 
-export type ChipSize = "sm" | "md";
+export type ChipSize = "xs" | "sm" | "md";
 
 export interface ChipProps extends Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
   "type"
 > {
-  /** Maps to the control-sm/control-md tokens from the Sizing foundation.
-   * No `lg` -- chips are a compact, densely-repeated control by convention. */
+  /** Maps to the control-xs/control-sm/control-md tokens from the Sizing
+   * foundation. No `lg` -- chips are a compact, densely-repeated control by
+   * convention. */
   size?: ChipSize;
   /** Whether this chip is the active member of a filter set or choice group.
    * Fully controlled -- Chip holds no internal selection state. Omit for
@@ -46,16 +47,19 @@ const DIV_ROOT_CLASSES =
   "min-w-0 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-disabled has-[:disabled]:pointer-events-none";
 
 const SIZE_CLASSES: Record<ChipSize, string> = {
+  xs: "h-control-xs px-2 text-2xs [&_svg]:size-icon-xs",
   sm: "h-control-sm px-2.5 text-xs [&_svg]:size-icon-sm",
   md: "h-control-md px-3 text-sm [&_svg]:size-icon-md",
 };
 
 const GAP_CLASSES: Record<ChipSize, string> = {
+  xs: "gap-0.5",
   sm: "gap-1.5",
   md: "gap-2.5",
 };
 
 const PRESS_INTENSITY: Record<ChipSize, number> = {
+  xs: 1.3,
   sm: 1.15,
   md: 1,
 };

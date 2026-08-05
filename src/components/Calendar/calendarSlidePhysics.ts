@@ -16,10 +16,10 @@ export const SLIDE_DEPTH = 8;
  * offset's visual weight to read at all, since the grid sits on a
  * same-color background where a subtle fade is nearly invisible. */
 export const OPACITY_DIP = 0.7;
-/** Overdamped springs creep asymptotically toward rest -- these are loose
- * enough to cut off that long, imperceptible tail early without shortening
- * the visible part of the motion (sub-0.3px/1.2px-per-second differences
- * don't read at this depth). */
+/** Overdamped springs creep asymptotically toward rest -- these are tight
+ * enough that the final jump (position snaps to 0 the instant the loop
+ * exits) stays sub-pixel and unnoticeable, rather than cutting the tail
+ * short and leaving a visible remainder to snap away. */
 export const REST_EPSILON_POS = 0.3;
 export const REST_EPSILON_VEL = 1.2;
 export const MAX_FRAME_DT = 0.032;

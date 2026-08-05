@@ -1,0 +1,72 @@
+import { forwardRef, memo } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
+import { cx } from "../../lib/cx";
+
+export type TagSize = "xs" | "sm" | "md";
+export type TagVariant = "primary" | "secondary";
+
+export interface TagProps extends HTMLAttributes<HTMLSpanElement> {
+  /** Visual weight. Secondary is the quiet, bordered default; Primary is a
+   * filled, higher-emphasis treatment for a tag that should stand out. */
+  variant?: TagVariant;
+  /** Maps to the control-xs/control-sm/control-md tokens from the Sizing
+   * foundation. No `lg` -- tags are a compact, densely-repeated label by
+   * convention, same as Chip. `xs` is Tag-only, for very dense contexts
+   * (e.g. inline metadata rows) where even Chip's `sm` reads too heavy. */
+  size?: TagSize;
+  /** Icon rendered before the label. Sized automatically to match `size`. */
+  leadingIcon?: ReactNode;
+}
+
+const ROOT_BASE =
+  "inline-flex min-w-0 select-none items-center whitespace-nowrap border rounded-full";
+
+const VARIANT_CLASSES: Record<TagVariant, string> = {
+  primary: "border-transparent bg-solid text-solid-foreground",
+  secondary: "border-border bg-transparent text-foreground-high",
+};
+
+const SIZE_CLASSES: Record<TagSize, string> = {
+  xs: "h-control-xs px-2.5 text-2xs [&_svg]:size-icon-xs",
+  sm: "h-control-sm px-3.5 text-xs [&_svg]:size-icon-sm",
+  md: "h-control-md px-4.5 text-sm [&_svg]:size-icon-md",
+};
+
+const GAP_CLASSES: Record<TagSize, string> = {
+  xs: "gap-0.5",
+  sm: "gap-1.5",
+  md: "gap-2.5",
+};
+
+export const Tag = memo(
+  forwardRef<HTMLSpanElement, TagProps>(function Tag(
+    {
+      variant = "secondary",
+      size = "sm",
+      leadingIcon,
+      className,
+      children,
+      ...props
+    },
+    ref,
+  ) {
+    return (
+      <span
+        ref={ref}
+        className={cx(
+          ROOT_BASE,
+          VARIANT_CLASSES[variant],
+          SIZE_CLASSES[size],
+          GAP_CLASSES[size],
+          className,
+        )}
+        {...props}
+      >
+        {leadingIcon}
+        <span className="truncate">{children}</span>
+      </span>
+    );
+  }),
+);
+
+Tag.displayName = "Tag";

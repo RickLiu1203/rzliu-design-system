@@ -271,7 +271,6 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
       p.xV = 0;
       el.style.transform = "";
       el.style.opacity = "";
-      el.style.willChange = "";
       slideRafRef.current = null;
       slideLastTimeRef.current = null;
     } else {
@@ -293,7 +292,6 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
     const p = slidePhysicsRef.current;
     p.x = direction * SLIDE_DEPTH;
     p.xV = 0;
-    el.style.willChange = "transform, opacity";
     applySlideStyles(el, p.x);
     startSlideLoopIfNeeded();
   };
@@ -306,7 +304,6 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
     if (slideElRef.current) {
       slideElRef.current.style.transform = "";
       slideElRef.current.style.opacity = "";
-      slideElRef.current.style.willChange = "";
     }
   }, [view]);
 
@@ -792,7 +789,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
             aria-label={monthLabel}
             onKeyDown={handleGridKeyDown}
             onMouseLeave={isRangeMode ? () => setHoverDate(null) : undefined}
-            className={cx("flex flex-col", GRID_GAP_CLASSES[size])}
+            className={cx("flex flex-col will-change-transform", GRID_GAP_CLASSES[size])}
           >
             {weeks.map((week, weekIndex) => (
               <div
@@ -814,7 +811,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
           role="grid"
           aria-label={headerLabel}
           onKeyDown={handlePickerKeyDown}
-          className={cx("flex w-full flex-col", GRID_GAP_CLASSES[size])}
+          className={cx("flex w-full flex-col will-change-transform", GRID_GAP_CLASSES[size])}
         >
           {monthRows.map((row, rowIndex) => (
             <div key={rowIndex} role="row" className={cx("grid w-full grid-cols-4", GRID_GAP_CLASSES[size])}>
@@ -831,7 +828,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
           role="grid"
           aria-label={headerLabel}
           onKeyDown={handlePickerKeyDown}
-          className={cx("flex w-full flex-col", GRID_GAP_CLASSES[size])}
+          className={cx("flex w-full flex-col will-change-transform", GRID_GAP_CLASSES[size])}
         >
           {yearRows.map((row, rowIndex) => (
             <div key={rowIndex} role="row" className={cx("grid w-full grid-cols-4", GRID_GAP_CLASSES[size])}>

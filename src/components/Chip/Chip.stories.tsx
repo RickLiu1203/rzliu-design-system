@@ -42,8 +42,8 @@ const meta = {
   argTypes: {
     size: {
       control: 'inline-radio',
-      options: ['sm', 'md'],
-      description: 'sm = control-sm (32px) · md = control-md (40px)',
+      options: ['xs', 'sm', 'md'],
+      description: 'xs = control-xs (24px) · sm = control-sm (32px) · md = control-md (40px)',
     },
     selected: {
       control: 'boolean',
@@ -88,6 +88,7 @@ export const AllSizes: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div className="flex items-center gap-4">
+      <Chip size="xs">Dense</Chip>
       <Chip size="sm">Compact</Chip>
       <Chip size="md">Standard</Chip>
     </div>
