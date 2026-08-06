@@ -12,6 +12,7 @@ import type {
   ReactNode,
 } from "react";
 import { cx } from "../../lib/cx";
+import { readCssNumber } from "../../lib/readCssNumber";
 import "./Popover.css";
 
 export type PopoverPlacement = "top" | "bottom" | "left" | "right";
@@ -57,14 +58,6 @@ export interface PopoverProps {
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
-function getHoverCloseDelay() {
-  const raw = getComputedStyle(document.documentElement)
-    .getPropertyValue("--transition-duration-rapid")
-    .trim();
-  const ms = parseFloat(raw);
-  return Number.isNaN(ms) ? 150 : ms;
-}
 
 function composeHandlers<E>(
   original: ((event: E) => void) | undefined,
@@ -249,7 +242,7 @@ export function Popover({
     clearTimeout(hoverTimeoutRef.current);
     hoverTimeoutRef.current = setTimeout(
       () => setOpen(false),
-      getHoverCloseDelay(),
+      readCssNumber("--transition-duration-rapid", 150),
     );
   };
 

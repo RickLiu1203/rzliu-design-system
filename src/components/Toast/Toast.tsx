@@ -25,6 +25,7 @@ import type {
   ToastAction,
   ToastPosition,
 } from "../../lib/toastStore";
+import { readCssNumber } from "../../lib/readCssNumber";
 
 export interface ToastProps {
   variant: ToastVariant;
@@ -44,6 +45,13 @@ export interface ToastProps {
    * the same way Popover's transform origin follows its placement/align.
    * Defaults to "right". */
   position?: ToastPosition;
+  /** Total toasts currently mounted in the stack -- set by the Toaster.
+   * Internal; not part of the public API. Distinguishes the stack growing
+   * (a sibling mounting at full height with no grow-in transition, which
+   * needs the position correction below) from the stack shrinking (a
+   * sibling collapsing via its own CSS transition, which has already
+   * reflowed everyone smoothly on its own). */
+  stackSize?: number;
   /** Milliseconds before the toast auto-dismisses. */
   duration: number;
   /** Set by the Toaster when the max-visible cap evicts this toast --
@@ -94,20 +102,25 @@ export function Toast({
   duration,
   forceExit = false,
   position = "right",
+  stackSize,
   onDismiss,
 }: ToastProps) {
   const [isExiting, setIsExiting] = useState(false);
 
   const rootRef = useRef<HTMLDivElement>(null);
   const prevTopRef = useRef<number | null>(null);
+  const prevStackSizeRef = useRef<number | null>(null);
 
   useLayoutEffect(() => {
     const node = rootRef.current;
     if (!node) return;
     const prevTop = prevTopRef.current;
     const nextTop = node.offsetTop;
+    const prevStackSize = prevStackSizeRef.current;
+    const isShrinking =
+      prevStackSize != null && stackSize != null && stackSize < prevStackSize;
 
-    if (prevTop !== null) {
+    if (prevTop !== null && !isShrinking) {
       const deltaY = prevTop - nextTop;
       if (deltaY !== 0) {
         node.style.transition = "none";
@@ -122,6 +135,7 @@ export function Toast({
     }
 
     prevTopRef.current = nextTop;
+    prevStackSizeRef.current = stackSize ?? null;
   });
 
   const cardRef = useRef<HTMLDivElement>(null);
@@ -186,7 +200,6 @@ export function Toast({
       applyScale(el, target, 0);
       rafRef.current = null;
       lastTimeRef.current = null;
-      if (target === 0) onDismissRef.current();
     } else {
       applyScale(el, p.scale, p.deform);
       rafRef.current = requestAnimationFrame(tickScale);
@@ -239,6 +252,12 @@ export function Toast({
 
     scaleTargetRef.current = 0;
     startScaleLoop();
+
+    const timeout = setTimeout(
+      () => onDismissRef.current(),
+      readCssNumber("--transition-duration-rapid", 150),
+    );
+    return () => clearTimeout(timeout);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isExiting]);
 

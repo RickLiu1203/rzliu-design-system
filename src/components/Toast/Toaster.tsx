@@ -42,6 +42,7 @@ export function Toaster({ position = "right" }: ToasterProps) {
           duration={entry.duration}
           forceExit={entry.forceExit}
           position={position}
+          stackSize={toasts.length}
           onDismiss={() => toast.dismiss(entry.id)}
         />
       ))}
