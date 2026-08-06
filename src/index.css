@@ -164,7 +164,7 @@ body {
      --radius- -- so h-, w-, and size- utilities exist directly (h-control-md,
      size-icon-sm). Independent of the --spacing multiplier above: these are
      discrete semantic steps, not derived from arbitrary padding math. */
-  --spacing-control-xs: 1.5rem; /* 24px -- static, non-interactive labels (Tag) */
+  --spacing-control-xs: 1.5rem; /* 24px -- static labels (Tag) and extra-small interactive controls (Button) */
   --spacing-control-sm: 2rem; /* 32px -- compact controls, dense tables */
   --spacing-control-md: 2.5rem; /* 40px -- default button/input height */
   --spacing-control-lg: 3rem; /* 48px -- hero CTAs, prominent inputs */

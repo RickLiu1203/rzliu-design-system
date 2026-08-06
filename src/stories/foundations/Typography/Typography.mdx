@@ -30,9 +30,11 @@ cuts — drag the slider to see it. Type your own sample text to try real conten
 
 ## Type scale
 
-Tailwind's default `text-*` scale, unchanged. Values below are read live from the
-`--text-*` CSS variables, so this table always reflects the real tokens rather than a
-hardcoded copy of them.
+Tailwind's default `text-*` scale, with one addition: `text-2xs` extends the scale one
+notch below its floor for annotation-sized labels (e.g. a Calendar day's price label)
+that `text-xs` reads as too heavy for. Values below are read live from the `--text-*`
+CSS variables, so this table always reflects the real tokens rather than a hardcoded
+copy of them.
 
 <TypeScaleTable />
 

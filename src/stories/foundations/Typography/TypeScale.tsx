@@ -16,6 +16,7 @@ export const FONTS = [
 ] as const
 
 export const SIZES = [
+  { key: '2xs', className: 'text-2xs' },
   { key: 'xs', className: 'text-xs' },
   { key: 'sm', className: 'text-sm' },
   { key: 'base', className: 'text-base' },

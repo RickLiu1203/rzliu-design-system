@@ -5,13 +5,13 @@ import { cx } from "../../lib/cx";
 import { usePressBounce } from "../../lib/usePressBounce";
 
 export type ButtonVariant = "solid" | "secondary" | "ghost";
-export type ButtonSize = "sm" | "md" | "lg";
+export type ButtonSize = "xs" | "sm" | "md" | "lg";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Visual weight. Solid for the primary action per view, Secondary for an
    * always-bordered alternative, Ghost for the lowest-emphasis action. */
   variant?: ButtonVariant;
-  /** Maps to the control-sm/control-md/control-lg tokens from the Sizing foundation. */
+  /** Maps to the control-xs/control-sm/control-md/control-lg tokens from the Sizing foundation. */
   size?: ButtonSize;
   /** Icon rendered before the label. Sized automatically to match `size`. */
   leadingIcon?: ReactNode;
@@ -26,7 +26,8 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  solid: "border-transparent bg-solid text-solid-foreground enabled:hover:bg-solid-hover",
+  solid:
+    "border-transparent bg-solid text-solid-foreground enabled:hover:bg-solid-hover",
   secondary:
     "border-border bg-transparent text-foreground-high enabled:hover:inset-shadow-[0_0_0_999px_var(--color-overlay-hover)]",
   ghost:
@@ -34,18 +35,21 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
+  xs: "h-control-xs rounded-chip px-2.5 text-xs [&_svg]:size-icon-xs",
   sm: "h-control-sm rounded-chip px-3.5 text-sm [&_svg]:size-icon-sm",
   md: "h-control-md rounded-control px-4.5 text-base [&_svg]:size-icon-md",
   lg: "h-control-lg rounded-control px-5.5 text-lg [&_svg]:size-icon-lg",
 };
 
 const CONTENT_GAP_CLASSES: Record<ButtonSize, string> = {
+  xs: "gap-1",
   sm: "gap-1.5",
   md: "gap-2",
   lg: "gap-2.5",
 };
 
 const PRESS_INTENSITY: Record<ButtonSize, number> = {
+  xs: 1.3,
   sm: 1.15,
   md: 1,
   lg: 0.85,

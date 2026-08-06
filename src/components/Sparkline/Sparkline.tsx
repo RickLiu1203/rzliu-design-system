@@ -13,8 +13,10 @@ import { cx } from "../../lib/cx";
 
 export type SparklineStrokeWidth = "sm" | "md" | "lg";
 
-export interface SparklineProps
-  extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
+export interface SparklineProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  "children"
+> {
   /** Series of values plotted left-to-right, oldest first. Fewer than two
    * points renders an empty chart -- there's no line to draw. */
   data: number[];
@@ -254,7 +256,11 @@ export const Sparkline = memo(
     const revealed = useReveal(animate && isMeasured);
 
     const tooltipLeft = active
-      ? clamp(active[0] - tooltipSize.width / 2, 0, box.width - tooltipSize.width)
+      ? clamp(
+          active[0] - tooltipSize.width / 2,
+          0,
+          box.width - tooltipSize.width,
+        )
       : 0;
 
     return (
@@ -275,9 +281,7 @@ export const Sparkline = memo(
           onPointerMove?.(event);
           if (!interactive || !hasLine) return;
           const rect = event.currentTarget.getBoundingClientRect();
-          setActiveIndex(
-            nearestPointIndex(points, event.clientX - rect.left),
-          );
+          setActiveIndex(nearestPointIndex(points, event.clientX - rect.left));
         }}
         onPointerLeave={(event: PointerEvent<HTMLDivElement>) => {
           onPointerLeave?.(event);
@@ -325,7 +329,12 @@ export const Sparkline = memo(
               />
             )}
             {hasLine && showEndDot && !active && last && (
-              <circle cx={last[0]} cy={last[1]} r={stroke * DOT_RADIUS_STROKE_MULTIPLIER} fill="currentColor" />
+              <circle
+                cx={last[0]}
+                cy={last[1]}
+                r={stroke * DOT_RADIUS_STROKE_MULTIPLIER}
+                fill="currentColor"
+              />
             )}
           </g>
           {active && (
@@ -340,14 +349,19 @@ export const Sparkline = memo(
                 strokeDasharray="3 3"
                 className="text-foreground-low"
               />
-              <circle cx={active[0]} cy={active[1]} r={stroke * DOT_RADIUS_STROKE_MULTIPLIER} fill="currentColor" />
+              <circle
+                cx={active[0]}
+                cy={active[1]}
+                r={stroke * DOT_RADIUS_STROKE_MULTIPLIER}
+                fill="currentColor"
+              />
             </>
           )}
         </svg>
         {active && activeIndex !== null && (
           <div
             ref={tooltipRef}
-            className="pointer-events-none absolute rounded-chip border border-border bg-raised px-2 py-1 text-2xs whitespace-nowrap text-foreground-high"
+            className="pointer-events-none absolute rounded-chip border border-border bg-raised px-2 py-1 text-xs whitespace-nowrap text-foreground-high"
             style={{
               left: tooltipLeft,
               top: active[1],

@@ -1,5 +1,10 @@
 import { forwardRef, memo, useRef, useState } from "react";
-import type { AnimationEvent, ButtonHTMLAttributes, MouseEvent, ReactNode } from "react";
+import type {
+  AnimationEvent,
+  ButtonHTMLAttributes,
+  MouseEvent,
+  ReactNode,
+} from "react";
 import { X } from "lucide-react";
 import { cx } from "../../lib/cx";
 import { usePressBounce } from "../../lib/usePressBounce";
