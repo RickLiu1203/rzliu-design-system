@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ComponentProps, MouseEvent } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Home, Mail, Package, FileText, Tag } from 'lucide-react'
 import { NavLinks } from './NavLinks'
 import type { NavLinkItem, NavLinksOrientation } from './NavLinks'
 
@@ -25,11 +26,11 @@ function OrientationToggle({
 }
 
 const SAMPLE_LINKS: NavLinkItem[] = [
-  { label: 'Home', href: '#home', active: true },
-  { label: 'Products', href: '#products' },
-  { label: 'Pricing', href: '#pricing' },
-  { label: 'Docs', href: '#docs', disabled: true },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '#home', icon: <Home />, active: true },
+  { label: 'Products', href: '#products', icon: <Package /> },
+  { label: 'Pricing', href: '#pricing', icon: <Tag /> },
+  { label: 'Docs', href: '#docs', icon: <FileText />, disabled: true },
+  { label: 'Contact', href: '#contact', icon: <Mail /> },
 ]
 
 type StoryArgs = ComponentProps<typeof NavLinks>
@@ -51,12 +52,18 @@ const meta = {
       options: ['sm', 'md', 'lg'],
       description: 'sm = control-sm (32px) · md = control-md (40px) · lg = control-lg (48px)',
     },
+    iconOnly: {
+      control: 'boolean',
+      description:
+        'Vertical-only. Collapses each item to an icon-only square matching IconButton’s footprint -- every link needs an `icon`.',
+    },
     links: { control: 'object' },
   },
   args: {
     links: SAMPLE_LINKS,
     orientation: 'horizontal',
     size: 'md',
+    iconOnly: false,
   },
 } satisfies Meta<StoryArgs>
 
@@ -75,6 +82,15 @@ export const Vertical: Story = {
   render: (args) => (
     <div className="w-64">
       <NavLinks {...args} orientation="vertical" />
+    </div>
+  ),
+}
+
+export const IconOnly: Story = {
+  parameters: { controls: { disable: true } },
+  render: (args) => (
+    <div className="w-14">
+      <NavLinks {...args} orientation="vertical" iconOnly />
     </div>
   ),
 }

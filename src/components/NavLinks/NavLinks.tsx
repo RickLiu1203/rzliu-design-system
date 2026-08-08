@@ -1,5 +1,7 @@
 import { forwardRef, useLayoutEffect, useMemo, useRef, useState } from "react";
-import type { MouseEvent, ReactNode } from "react";
+import type { MouseEvent, MouseEventHandler, ReactNode } from "react";
+import { BUTTON_PADDING_X } from "../Button/Button";
+import type { ButtonVariant } from "../Button/Button";
 import {
   ALONG_DEFORM_WEIGHT,
   createIndicatorPhysics,
@@ -31,6 +33,11 @@ export interface NavLinkItem {
   label: ReactNode;
   /** Destination URL, rendered as a plain `<a href>` -- no router assumed. */
   href: string;
+  /** Rendered before the label, sized to match `size` -- same treatment as
+   * Button's `leadingIcon`. Effectively required when this list renders
+   * with `orientation="vertical"` and may collapse via `iconOnly` (e.g.
+   * inside a Sidebar). */
+  icon?: ReactNode;
   /** Marks this item as the current page. Applies the active pill treatment
    * and sets `aria-current="page"`. No automatic route-matching is
    * performed -- pass this explicitly per item. */
@@ -43,6 +50,20 @@ export interface NavLinkItem {
   onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
 }
 
+export interface NavCtaItem {
+  /** Visible label on the full-size Button, and the accessible name once
+   * the CTA row collapses to icon-only controls. */
+  label: string;
+  /** Icon shown once the CTA row collapses to icon-only controls. */
+  icon: ReactNode;
+  /** Visual weight, forwarded to the underlying Button/IconButton. */
+  variant?: ButtonVariant;
+  /** Fires on click, forwarded from the underlying Button/IconButton. */
+  onClick?: MouseEventHandler<HTMLButtonElement>;
+  /** Removes the action from interaction and dims it. */
+  disabled?: boolean;
+}
+
 export interface NavLinksProps {
   /** The ordered set of links to render. */
   links: NavLinkItem[];
@@ -50,6 +71,11 @@ export interface NavLinksProps {
   orientation?: NavLinksOrientation;
   /** Maps to the control-sm/control-md/control-lg tokens from the Sizing foundation. */
   size?: NavLinksSize;
+  /** Vertical-only. Collapses each item to an icon-only square matching
+   * IconButton's footprint at the same `size`. Labels stay in the DOM
+   * (visually hidden) for screen readers. Every link needs an `icon` when
+   * this is on. */
+  iconOnly?: boolean;
   /** Accessible name for the `<nav>` landmark -- set this when a page has
    * more than one `<nav>` so assistive tech can distinguish them. */
   "aria-label"?: string;
@@ -58,9 +84,15 @@ export interface NavLinksProps {
 }
 
 const SIZE_CLASSES: Record<NavLinksSize, string> = {
-  sm: "h-control-sm rounded-chip px-3.5 text-sm",
-  md: "h-control-md rounded-control px-4.5 text-base",
-  lg: "h-control-lg rounded-control px-5.5 text-lg",
+  sm: `h-control-sm rounded-chip ${BUTTON_PADDING_X.sm} text-sm [&_svg]:size-icon-sm`,
+  md: `h-control-md rounded-control ${BUTTON_PADDING_X.md} text-base [&_svg]:size-icon-md`,
+  lg: `h-control-lg rounded-control ${BUTTON_PADDING_X.lg} text-lg [&_svg]:size-icon-lg`,
+};
+
+const ICON_ONLY_CLASSES: Record<NavLinksSize, string> = {
+  sm: "h-control-sm w-control-sm justify-center rounded-chip [&_svg]:size-icon-sm",
+  md: "h-control-md w-control-md justify-center rounded-control [&_svg]:size-icon-md",
+  lg: "h-control-lg w-control-lg justify-center rounded-control [&_svg]:size-icon-lg",
 };
 
 const INDICATOR_RADIUS: Record<NavLinksSize, string> = {
@@ -91,14 +123,17 @@ export const NavLinks = forwardRef<HTMLElement, NavLinksProps>(
       links,
       orientation = "horizontal",
       size = "md",
+      iconOnly = false,
       "aria-label": ariaLabel,
       className,
     },
     ref,
   ) {
+    const isIconOnly = orientation === "vertical" && iconOnly;
     const listRef = useRef<HTMLUListElement>(null);
     const itemRefs = useRef(new Map<string, HTMLAnchorElement>());
     const hasPositioned = useRef(false);
+    const layoutKeyRef = useRef<string | null>(null);
     const [hasIndicator, setHasIndicator] = useState(false);
 
     const indicatorElRef = useRef<HTMLSpanElement>(null);
@@ -277,6 +312,11 @@ export const NavLinks = forwardRef<HTMLElement, NavLinksProps>(
       const listEl = listRef.current;
       if (!listEl) return;
 
+      const layoutKey = `${orientation}|${size}|${iconOnly}`;
+      const isLayoutChange =
+        layoutKeyRef.current !== null && layoutKeyRef.current !== layoutKey;
+      layoutKeyRef.current = layoutKey;
+
       const measure = () => {
         const activeLink = links.find((link) => link.active && !link.disabled);
         const activeEl = activeLink
@@ -302,7 +342,7 @@ export const NavLinks = forwardRef<HTMLElement, NavLinksProps>(
         hasPositioned.current = true;
         targetRef.current = nextTarget;
 
-        if (isFirst || prefersReducedMotion()) {
+        if (isFirst || isLayoutChange || prefersReducedMotion()) {
           stopLoop();
           resetPhysicsTo(nextTarget);
           if (indicatorElRef.current) {
@@ -347,7 +387,7 @@ export const NavLinks = forwardRef<HTMLElement, NavLinksProps>(
         observer.disconnect();
       };
       // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [linksSignature, orientation, size]);
+    }, [linksSignature, orientation, size, iconOnly]);
 
     useLayoutEffect(() => {
       if (
@@ -413,8 +453,9 @@ export const NavLinks = forwardRef<HTMLElement, NavLinksProps>(
                 className={cx(
                   "flex items-center whitespace-nowrap transition-colors duration-rapid ease-standard",
                   "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                  SIZE_CLASSES[size],
-                  LINK_ORIENTATION_CLASSES[orientation],
+                  GAP_CLASSES[size],
+                  isIconOnly ? ICON_ONLY_CLASSES[size] : SIZE_CLASSES[size],
+                  !isIconOnly && LINK_ORIENTATION_CLASSES[orientation],
                   link.disabled
                     ? "cursor-not-allowed text-foreground-low opacity-disabled"
                     : link.active
@@ -422,7 +463,14 @@ export const NavLinks = forwardRef<HTMLElement, NavLinksProps>(
                       : "text-foreground-medium hover:bg-overlay-hover hover:text-foreground-high active:bg-overlay-active",
                 )}
               >
-                <span className="relative z-10">{link.label}</span>
+                {link.icon && (
+                  <span className="relative z-10 inline-flex shrink-0">
+                    {link.icon}
+                  </span>
+                )}
+                <span className={isIconOnly ? "sr-only" : "relative z-10"}>
+                  {link.label}
+                </span>
               </a>
             </li>
           ))}

@@ -7,29 +7,16 @@ import {
   useRef,
   useState,
 } from "react";
-import type { MouseEventHandler, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Menu } from "lucide-react";
 import { NavLinks } from "../NavLinks/NavLinks";
-import type { NavLinkItem } from "../NavLinks/NavLinks";
+import type { NavLinkItem, NavCtaItem } from "../NavLinks/NavLinks";
 import { Button } from "../Button/Button";
-import type { ButtonVariant } from "../Button/Button";
 import { IconButton } from "../IconButton/IconButton";
 import { Popover } from "../Popover/Popover";
 import { cx } from "../../lib/cx";
 
-export interface NavCtaItem {
-  /** Visible label on the full-size Button, and the accessible name once
-   * the CTA row collapses to icon-only controls. */
-  label: string;
-  /** Icon shown once the CTA row collapses to icon-only controls. */
-  icon: ReactNode;
-  /** Visual weight, forwarded to the underlying Button/IconButton. */
-  variant?: ButtonVariant;
-  /** Fires on click, forwarded from the underlying Button/IconButton. */
-  onClick?: MouseEventHandler<HTMLButtonElement>;
-  /** Removes the action from interaction and dims it. */
-  disabled?: boolean;
-}
+export type { NavCtaItem };
 
 type NavStage = "expanded" | "linksCollapsed" | "iconsCollapsed";
 

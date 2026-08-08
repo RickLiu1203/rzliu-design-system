@@ -65,6 +65,12 @@ const meta = {
     disabled: {
       control: "boolean",
     },
+    align: {
+      control: "inline-radio",
+      options: ["leading", "center", "trailing"],
+      description:
+        "Horizontal position of the icon/label content -- only visible once the button is wider than its content (e.g. with fullWidth).",
+    },
     fullWidth: {
       control: "boolean",
       description: "Stretches the button to fill its container.",
@@ -85,7 +91,8 @@ const meta = {
     leadingIconName: "none",
     trailingIconName: "arrowRight",
     disabled: false,
-    fullWidth: false,
+    align: "center",
+    fullWidth: true,
     isLoading: false,
     children: "Continue",
   },
@@ -186,6 +193,23 @@ export const FullWidth: Story = {
   render: () => (
     <div className="w-80">
       <Button fullWidth>Continue</Button>
+    </div>
+  ),
+};
+
+export const Alignment: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="flex w-80 flex-col gap-3">
+      <Button align="leading" leadingIcon={<Check />} fullWidth>
+        Leading
+      </Button>
+      <Button align="center" leadingIcon={<Check />} fullWidth>
+        Center
+      </Button>
+      <Button align="trailing" leadingIcon={<Check />} fullWidth>
+        Trailing
+      </Button>
     </div>
   ),
 };
