@@ -199,7 +199,7 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
       />
 
       {actions.length > 0 && (
-        <div className="flex flex-col gap-2 p-3">
+        <div className="flex flex-col p-3">
           {actions.map((action) =>
             isCollapsed ? (
               <IconButton
