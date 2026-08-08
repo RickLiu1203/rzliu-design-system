@@ -1,5 +1,5 @@
 import { readCssNumber } from "../../lib/readCssNumber";
-import type { ChartStrokeWidth } from "./chartTypes";
+import type { ChartDonutThickness, ChartStrokeWidth } from "./chartTypes";
 
 export interface ChartMetrics {
   spacing: number;
@@ -37,4 +37,18 @@ export function getStrokeWidthPx(strokeWidth: ChartStrokeWidth): number {
     };
   }
   return strokeWidthPxCache[strokeWidth];
+}
+
+let donutThicknessRatioCache: Record<ChartDonutThickness, number> | null =
+  null;
+
+export function getDonutThicknessRatio(thickness: ChartDonutThickness): number {
+  if (!donutThicknessRatioCache) {
+    donutThicknessRatioCache = {
+      sm: readCssNumber("--chart-donut-thickness-sm", 0.16),
+      md: readCssNumber("--chart-donut-thickness-md", 0.28),
+      lg: readCssNumber("--chart-donut-thickness-lg", 0.42),
+    };
+  }
+  return donutThicknessRatioCache[thickness];
 }

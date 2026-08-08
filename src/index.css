@@ -230,6 +230,14 @@ body {
   --chart-stroke-md: 2.5px;
   --chart-stroke-lg: 3.5px;
 
+  /* Donut ring thickness, as a ratio of the outer radius rather than a fixed
+     px value -- a ring drawn with DonutChart's radius (unlike a line's
+     stroke) scales with the chart's own size, so a literal px would look
+     proportionally wrong at small/large sizes. */
+  --chart-donut-thickness-sm: 0.16;
+  --chart-donut-thickness-md: 0.28;
+  --chart-donut-thickness-lg: 0.42;
+
   /* Fixed transparent gap between stacked bar segments -- geometric, not
      painted, so it reads correctly regardless of what surface the chart
      sits on. Grouped (non-stacked) bars space themselves proportionally

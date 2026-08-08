@@ -5,6 +5,7 @@ export type {
   ChartLegendPosition,
   ChartTextSize,
   ChartStrokeWidth,
+  ChartDonutThickness,
 } from './chartTypes'
 export { seriesColor } from './seriesColor'
 export { ChartLegend } from './ChartLegend'

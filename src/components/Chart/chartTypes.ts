@@ -19,6 +19,10 @@ export type ChartTextSize = "2xs" | "xs" | "sm";
  * tokens. Shared by every chart that strokes a path (lines, sparklines). */
 export type ChartStrokeWidth = "sm" | "md" | "lg";
 
+/** Donut ring thickness, mapped to the --chart-donut-thickness-sm/md/lg
+ * tokens. */
+export type ChartDonutThickness = "sm" | "md" | "lg";
+
 /** Where the click-to-isolate legend renders relative to the plot, or
  * `"none"` to omit it entirely. */
 export type ChartLegendPosition = "top" | "bottom" | "left" | "right" | "none";
