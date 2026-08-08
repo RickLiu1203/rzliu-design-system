@@ -116,19 +116,21 @@ body {
     var(--color-foreground-medium)
   );
 
-  /* Mango: green skin -> gold flesh -> vermillion blush.
-     Gradient-only -- do not use these for buttons, borders, or badges. */
+  /* Mango: green skin -> gold flesh -> vermillion blush, i.e.
+     tertiary -> secondary -> primary (see the gradient sample in Colors.mdx,
+     which stops in that order). Gradient-only -- do not use these for
+     buttons, borders, or badges. */
   --color-primary-mango: light-dark(
-    oklch(66% 0.141 119.4),
-    oklch(70% 0.149 119.4)
+    oklch(66% 0.202 36.5),
+    oklch(70% 0.175 36.5)
   );
   --color-secondary-mango: light-dark(
     oklch(66% 0.128 71.4),
     oklch(70% 0.136 71.4)
   );
   --color-tertiary-mango: light-dark(
-    oklch(66% 0.202 36.5),
-    oklch(70% 0.175 36.5)
+    oklch(66% 0.141 119.4),
+    oklch(70% 0.149 119.4)
   );
 
   /* ---------- Typography ----------
@@ -227,4 +229,19 @@ body {
   --chart-stroke-sm: 1.5px;
   --chart-stroke-md: 2.5px;
   --chart-stroke-lg: 3.5px;
+
+  /* Fixed transparent gap between stacked bar segments -- geometric, not
+     painted, so it reads correctly regardless of what surface the chart
+     sits on. Grouped (non-stacked) bars space themselves proportionally
+     instead, since they need visible breathing room rather than a hairline. */
+  --chart-gap: 1px;
+
+  /* Bar corner rounding -- top corners only, bars sit flush against the
+     baseline (see roundedTopRectPath in BarChart). Its own literal value
+     rather than --radius-chip: --radius-chip itself resolves to
+     var(--radius-sm), and reading a var-in-var custom property back out via
+     getComputedStyle in JS returns that unresolved "var(--radius-sm)"
+     string rather than a usable number, so a bar reading it would silently
+     always fall back to a hardcoded JS default instead of this value. */
+  --chart-bar-radius: 0.25rem;
 }

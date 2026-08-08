@@ -1,5 +1,5 @@
 import { Meta } from '@storybook/addon-docs/blocks'
-import { StrokeWidthTable } from './ChartsScale'
+import { StrokeWidthTable, SeriesColorTable } from './ChartsScale'
 
 <Meta title="Foundations/Charts" />
 
@@ -10,10 +10,9 @@ the same scale. Independent of [Sizing](?path=/docs/foundations-sizing--docs)'s
 control/icon ladder: charts draw their own marks rather than sizing a fixed
 box, so stroke width gets its own scale.
 
-Chart marks stay strictly monochrome — `currentColor`, sourced from
-[Colors](?path=/docs/foundations-colors--docs)'s foreground tiers. The mango
-gradient trio is decorative-only and never appears on a chart mark; see
-[Borders](?path=/docs/foundations-borders--docs) for that rule.
+Sparkline stays monochrome — a single required `accent` prop, same plain
+CSS color as any chart color below, with no `accentTo` and no gradient or
+fade, since there's only ever one series to color.
 
 ## Stroke widths
 
@@ -24,3 +23,34 @@ gradient trio is decorative-only and never appears on a chart mark; see
   stroke-width: var(--chart-stroke-md);
 }
 ```
+
+## Series color
+
+Charts with 2+ series (stacked/grouped bars, future multi-line, pie/donut)
+take two plain color props — a required `accent` and an optional
+`accentTo` — instead of picking colors per component or reading a
+design-system-wide palette. Both take any CSS color: a design token
+`var()` (including status tokens like `var(--color-success)`/
+`var(--color-error)`, same as any other color) or a raw value — there's no
+named preset and no palette baked into the chart itself.
+
+`accentTo` spaces each series evenly across a gradient from `accent` to
+that second color:
+
+```tsx
+<BarChart
+  accent="var(--color-primary-mango)"
+  accentTo="var(--color-tertiary-mango)"
+  // ...
+/>
+```
+
+Omit `accentTo` and the gradient runs from `accent` to a faded, opaque tint
+of itself instead — series stay visually distinct without a second color to
+manage:
+
+<SeriesColorTable />
+
+The tint fades toward `--color-background` rather than transparent — a bar
+sits in front of other chart marks (gridlines), and an alpha fade would let
+whatever's drawn behind it bleed through the fill.

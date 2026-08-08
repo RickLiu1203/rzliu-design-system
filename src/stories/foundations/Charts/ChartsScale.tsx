@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { seriesColor } from '../../../components/Chart/seriesColor'
 
 const STROKE_WIDTHS = [
   { name: 'Small', token: '--chart-stroke-sm', description: 'Dense/inline sparklines, table cells' },
@@ -58,6 +59,51 @@ export function StrokeWidthTable() {
                   strokeLinejoin="round"
                 />
               </svg>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+const SERIES_COUNTS = [1, 2, 3, 4, 6] as const
+
+function Swatches({ count, from, to }: { count: number; from: string; to?: string }) {
+  return (
+    <div className="flex items-center gap-1.5">
+      {Array.from({ length: count }, (_, i) => (
+        <span
+          key={i}
+          className="inline-block size-5 shrink-0 rounded-full border border-border"
+          style={{ backgroundColor: seriesColor(i, count, from, to) }}
+        />
+      ))}
+    </div>
+  )
+}
+
+export function SeriesColorTable() {
+  return (
+    <table className="w-full border-collapse text-left">
+      <thead>
+        <tr className="border-b border-border text-sm text-foreground-medium">
+          <th className="py-2 pr-4 font-medium">Series count</th>
+          <th className="py-2 pr-4 font-medium">accent only (self-fade)</th>
+          <th className="py-2 font-medium">accent + accentTo</th>
+        </tr>
+      </thead>
+      <tbody>
+        {SERIES_COUNTS.map((count) => (
+          <tr key={count} className="border-b border-border/50">
+            <td className="py-3 pr-4 align-middle text-sm text-foreground-high">
+              {count}
+            </td>
+            <td className="py-3 pr-4 align-middle">
+              <Swatches count={count} from="var(--color-foreground-high)" />
+            </td>
+            <td className="py-3 align-middle">
+              <Swatches count={count} from="var(--color-primary-mango)" to="var(--color-tertiary-mango)" />
             </td>
           </tr>
         ))}

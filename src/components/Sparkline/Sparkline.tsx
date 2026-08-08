@@ -20,6 +20,13 @@ export interface SparklineProps extends Omit<
   /** Series of values plotted left-to-right, oldest first. Fewer than two
    * points renders an empty chart -- there's no line to draw. */
   data: number[];
+  /** Any CSS color -- a design token `var()` (including status tokens like
+   * `var(--color-success)`/`var(--color-error)`, same as any other color) or
+   * a raw value. Pass `var(--color-foreground-high)` for a plain
+   * high-contrast look. Sparkline draws a single series, so unlike BarChart
+   * there's no `accentTo` -- the line, area, and end dot all render in this
+   * one flat color, never a gradient or fade. */
+  accent: string;
   /** Maps to the --chart-stroke-sm/md/lg tokens from the Charts foundation. */
   strokeWidth?: SparklineStrokeWidth;
   /** Fills the area under the line with a low-opacity wash of the current
@@ -220,12 +227,14 @@ export const Sparkline = memo(
   forwardRef<HTMLDivElement, SparklineProps>(function Sparkline(
     {
       data,
+      accent,
       strokeWidth = "md",
       showArea = false,
       showEndDot = false,
       interactive = false,
       animate = false,
       className,
+      style,
       onPointerMove,
       onPointerLeave,
       "aria-label": ariaLabel,
@@ -272,11 +281,8 @@ export const Sparkline = memo(
         role={ariaLabel ? "img" : undefined}
         aria-label={ariaLabel}
         aria-hidden={ariaLabel ? undefined : true}
-        className={cx(
-          DEFAULT_SIZE_CLASSES,
-          "relative text-foreground-high",
-          className,
-        )}
+        className={cx(DEFAULT_SIZE_CLASSES, "relative", className)}
+        style={{ ...style, color: accent }}
         onPointerMove={(event: PointerEvent<HTMLDivElement>) => {
           onPointerMove?.(event);
           if (!interactive || !hasLine) return;

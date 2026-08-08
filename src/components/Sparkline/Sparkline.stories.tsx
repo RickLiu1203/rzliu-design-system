@@ -29,6 +29,10 @@ const meta = {
       name: 'dataset',
       description: 'Sample series driving the chart -- swap in for a real `data` array.',
     },
+    accent: {
+      control: 'color',
+      description: 'Flat color for the line, area, and end dot -- any CSS color or design token.',
+    },
     strokeWidth: {
       control: 'inline-radio',
       options: ['sm', 'md', 'lg'],
@@ -57,6 +61,7 @@ const meta = {
   },
   args: {
     datasetName: 'uptrend',
+    accent: 'var(--color-foreground-high)',
     strokeWidth: 'md',
     showArea: true,
     showEndDot: true,
@@ -79,6 +84,7 @@ export const Entrance: Story = {
   render: () => (
     <Sparkline
       data={[...DATASETS.volatile]}
+      accent="var(--color-foreground-high)"
       showArea
       showEndDot
       animate
@@ -92,6 +98,7 @@ export const Hover: Story = {
   render: () => (
     <Sparkline
       data={[...DATASETS.volatile]}
+      accent="var(--color-foreground-high)"
       showArea
       showEndDot
       interactive
@@ -104,10 +111,10 @@ export const Trends: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div className="flex items-center gap-8">
-      <Sparkline data={[...DATASETS.uptrend]} showArea showEndDot interactive className="h-10 w-32" />
-      <Sparkline data={[...DATASETS.downtrend]} showArea showEndDot interactive className="h-10 w-32" />
-      <Sparkline data={[...DATASETS.volatile]} showArea showEndDot interactive className="h-10 w-32" />
-      <Sparkline data={[...DATASETS.flat]} showArea showEndDot interactive className="h-10 w-32" />
+      <Sparkline data={[...DATASETS.uptrend]} accent="var(--color-foreground-high)" showArea showEndDot interactive className="h-10 w-32" />
+      <Sparkline data={[...DATASETS.downtrend]} accent="var(--color-foreground-high)" showArea showEndDot interactive className="h-10 w-32" />
+      <Sparkline data={[...DATASETS.volatile]} accent="var(--color-foreground-high)" showArea showEndDot interactive className="h-10 w-32" />
+      <Sparkline data={[...DATASETS.flat]} accent="var(--color-foreground-high)" showArea showEndDot interactive className="h-10 w-32" />
     </div>
   ),
 }
@@ -116,9 +123,9 @@ export const StrokeWidths: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div className="flex items-center gap-8">
-      <Sparkline data={[...DATASETS.volatile]} strokeWidth="sm" className="h-10 w-32" />
-      <Sparkline data={[...DATASETS.volatile]} strokeWidth="md" className="h-10 w-32" />
-      <Sparkline data={[...DATASETS.volatile]} strokeWidth="lg" className="h-10 w-32" />
+      <Sparkline data={[...DATASETS.volatile]} accent="var(--color-foreground-high)" strokeWidth="sm" className="h-10 w-32" />
+      <Sparkline data={[...DATASETS.volatile]} accent="var(--color-foreground-high)" strokeWidth="md" className="h-10 w-32" />
+      <Sparkline data={[...DATASETS.volatile]} accent="var(--color-foreground-high)" strokeWidth="lg" className="h-10 w-32" />
     </div>
   ),
 }
@@ -127,8 +134,8 @@ export const WithArea: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div className="flex items-center gap-8">
-      <Sparkline data={[...DATASETS.uptrend]} showArea={false} className="h-10 w-32" />
-      <Sparkline data={[...DATASETS.uptrend]} showArea className="h-10 w-32" />
+      <Sparkline data={[...DATASETS.uptrend]} accent="var(--color-foreground-high)" showArea={false} className="h-10 w-32" />
+      <Sparkline data={[...DATASETS.uptrend]} accent="var(--color-foreground-high)" showArea className="h-10 w-32" />
     </div>
   ),
 }
