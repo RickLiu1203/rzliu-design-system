@@ -79,9 +79,10 @@ const meta = {
       control: 'boolean',
       description: 'Lays categories out top-to-bottom with bars growing rightward, instead of left-to-right categories with bars growing upward.',
     },
-    showLegend: {
-      control: 'boolean',
-      description: 'Shows the click-to-isolate legend. Defaults to on for 2+ series.',
+    legend: {
+      control: 'select',
+      options: ['top', 'bottom', 'left', 'right', 'none'],
+      description: 'Where the click-to-isolate legend renders. Defaults to "bottom" for 2+ series, "none" otherwise.',
     },
     interactive: {
       control: 'boolean',
@@ -110,7 +111,7 @@ const meta = {
     accent: 'var(--color-foreground-high)',
     stacked: false,
     horizontal: false,
-    showLegend: true,
+    legend: 'bottom',
     interactive: true,
     animate: true,
     textSize: '2xs',
@@ -145,6 +146,20 @@ export const GroupedVsStacked: Story = {
         <p className="mb-2 text-center text-xs text-foreground-medium">Stacked</p>
         <BarChart data={DATASETS.quarters} config={CONFIGS.triple} stacked accent="var(--color-foreground-high)" className="h-56" />
       </div>
+    </div>
+  ),
+}
+
+export const LegendPositions: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="flex flex-wrap gap-10">
+      {(['top', 'bottom', 'left', 'right', 'none'] as const).map((legend) => (
+        <div key={legend} className="w-72">
+          <p className="mb-2 text-center text-xs text-foreground-medium">{legend}</p>
+          <BarChart data={DATASETS.quarters} config={CONFIGS.triple} legend={legend} accent="var(--color-foreground-high)" className="h-48" />
+        </div>
+      ))}
     </div>
   ),
 }

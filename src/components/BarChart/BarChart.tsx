@@ -3,21 +3,37 @@ import {
   memo,
   useCallback,
   useId,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
-import type { ForwardedRef, HTMLAttributes, PointerEvent } from "react";
+import type { HTMLAttributes, PointerEvent } from "react";
 import { cx } from "../../lib/cx";
-import { readCssNumber } from "../../lib/readCssNumber";
+import { ChartLegend } from "../Chart/ChartLegend";
 import { seriesColor } from "../Chart/seriesColor";
-import type { CategoricalDatum, ChartConfig } from "../Chart/chartTypes";
+import { getChartMetrics } from "../Chart/chartMetrics";
+import { clamp, computeNiceScale, numberOrZero } from "../Chart/chartGeometry";
+import { setRef, useMeasuredBox, useMeasuredSize, useReveal } from "../Chart/chartHooks";
+import {
+  AXIS_RESERVE_RATIO,
+  LEGEND_GAP_RATIO,
+  TEXT_SIZE_CLASSES,
+  TOOLTIP_OFFSET,
+  TOOLTIP_TRANSFORM,
+} from "../Chart/chartConstants";
+import type {
+  CategoricalDatum,
+  ChartConfig,
+  ChartLegendPosition,
+  ChartTextSize,
+} from "../Chart/chartTypes";
 
-export type BarChartTextSize = "2xs" | "xs" | "sm";
+export type BarChartTextSize = ChartTextSize;
 
-export interface BarChartProps
-  extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
+export interface BarChartProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  "children"
+> {
   /** One row per x-axis category. Each series in `config` reads its value
    * from the matching key on every row. */
   data: CategoricalDatum[];
@@ -47,12 +63,13 @@ export interface BarChartProps
    * gradient instead runs from `accent` to a faded, opaque tint of itself,
    * so series stay visually distinct without a second color to manage. */
   accentTo?: string;
-  /** Shows a legend mapping each series to its color; clicking an entry
-   * isolates/restores that series and rescales the chart to the remaining
-   * ones. Defaults to showing whenever there's more than one series -- a
-   * single series needs no legend, its identity comes from context (e.g. a
-   * surrounding heading), never a chart title. */
-  showLegend?: boolean;
+  /** Where the click-to-isolate legend renders, or `"none"` to omit it.
+   * Clicking an entry isolates/restores that series and rescales the chart
+   * to the remaining ones. Defaults to `"bottom"` whenever there's more than
+   * one series and `"none"` otherwise -- a single series needs no legend,
+   * its identity comes from context (e.g. a surrounding heading), never a
+   * chart title. */
+  legend?: ChartLegendPosition;
   /** Shows a per-category tooltip and dims the other categories on hover.
    * Mouse-only -- there's no keyboard equivalent yet, matching Sparkline. */
   interactive?: boolean;
@@ -74,48 +91,11 @@ export interface BarChartProps
   "aria-label"?: string;
 }
 
-interface ChartMetrics {
-  spacing: number;
-  barRadius: number;
-  gap: number;
-}
-
-let metricsCache: ChartMetrics | null = null;
-
-function getChartMetrics(): ChartMetrics {
-  if (!metricsCache) {
-    metricsCache = {
-      spacing: readCssNumber("--spacing", 4),
-      barRadius: readCssNumber("--chart-bar-radius", 4),
-      gap: readCssNumber("--chart-gap", 2),
-    };
-  }
-  return metricsCache;
-}
-
 const DEFAULT_SIZE_CLASSES = "h-64 w-full";
 const DEFAULT_BOX = { width: 480, height: 220 };
-const DEFAULT_TOOLTIP_SIZE = { width: 0, height: 0 };
 const Y_TICK_COUNT = 4;
 const BAND_GAP_RATIO = 0.36;
 const GROUP_INNER_GAP_RATIO = 0.18;
-const TOOLTIP_OFFSET = 8;
-const TOOLTIP_TRANSFORM = `translateY(calc(-100% - ${TOOLTIP_OFFSET}px))`;
-
-const TEXT_SIZE_CLASSES: Record<BarChartTextSize, string> = {
-  "2xs": "text-2xs",
-  xs: "text-xs",
-  sm: "text-sm",
-};
-
-const AXIS_RESERVE_RATIO: Record<BarChartTextSize, { text: number; tick: number }> = {
-  "2xs": { text: 9, tick: 6 },
-  xs: { text: 10, tick: 7 },
-  sm: { text: 11, tick: 8 },
-};
-
-const FOCUS_RING =
-  "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 interface PlotMetrics {
   left: number;
@@ -151,90 +131,6 @@ interface ChartGeometry {
   ticks: TickMark[];
   segments: BarSegment[];
   bands: Band[];
-}
-
-function setRef<T>(ref: ForwardedRef<T>, value: T | null) {
-  if (typeof ref === "function") ref(value);
-  else if (ref) ref.current = value;
-}
-
-function useMeasuredBox(nodeRef: React.RefObject<HTMLDivElement | null>) {
-  const [box, setBox] = useState(DEFAULT_BOX);
-  const [isMeasured, setIsMeasured] = useState(false);
-
-  useLayoutEffect(() => {
-    const node = nodeRef.current;
-    if (!node) return;
-
-    const rect = node.getBoundingClientRect();
-    if (rect.width > 0 && rect.height > 0) {
-      setBox({ width: rect.width, height: rect.height });
-      setIsMeasured(true);
-    }
-
-    const resizeObserver = new ResizeObserver(([entry]) => {
-      const { width, height } = entry.contentRect;
-      if (width > 0 && height > 0) {
-        setBox({ width, height });
-        setIsMeasured(true);
-      }
-    });
-    resizeObserver.observe(node);
-    return () => resizeObserver.disconnect();
-  }, [nodeRef]);
-
-  return { box, isMeasured };
-}
-
-function useMeasuredSize(
-  nodeRef: React.RefObject<HTMLDivElement | null>,
-  key: number | null,
-) {
-  const [size, setSize] = useState(DEFAULT_TOOLTIP_SIZE);
-
-  useLayoutEffect(() => {
-    const node = nodeRef.current;
-    if (!node) return;
-    const rect = node.getBoundingClientRect();
-    setSize({ width: rect.width, height: rect.height });
-  }, [key, nodeRef]);
-
-  return size;
-}
-
-function useReveal(active: boolean) {
-  const [revealed, setRevealed] = useState(false);
-  const hasTriggeredRef = useRef(false);
-
-  useLayoutEffect(() => {
-    if (!active || hasTriggeredRef.current) return;
-    hasTriggeredRef.current = true;
-    const frame = requestAnimationFrame(() => setRevealed(true));
-    return () => cancelAnimationFrame(frame);
-  }, [active]);
-
-  return revealed;
-}
-
-function clamp(value: number, min: number, max: number) {
-  return Math.min(Math.max(value, min), Math.max(min, max));
-}
-
-function numberOrZero(value: string | number | undefined): number {
-  const n = typeof value === "number" ? value : Number(value);
-  return Number.isFinite(n) && n > 0 ? n : 0;
-}
-
-function computeNiceScale(maxValue: number, tickCount: number) {
-  if (maxValue <= 0) return { niceMax: 0, step: 1 };
-  const roughStep = maxValue / tickCount;
-  const magnitude = 10 ** Math.floor(Math.log10(roughStep));
-  const residual = roughStep / magnitude;
-  const niceResidual =
-    residual > 5 ? 10 : residual > 2 ? 5 : residual > 1 ? 2 : 1;
-  const step = niceResidual * magnitude;
-  const niceMax = Math.ceil(maxValue / step) * step;
-  return { niceMax, step };
 }
 
 function roundedRectPath(
@@ -285,7 +181,7 @@ function buildGeometry(
   accentTo: string | undefined,
   width: number,
   height: number,
-  metrics: ChartMetrics,
+  metrics: ReturnType<typeof getChartMetrics>,
   textSize: BarChartTextSize,
   showAxisLabels: boolean,
 ): ChartGeometry {
@@ -327,7 +223,9 @@ function buildGeometry(
     ? (value: number) =>
         niceMax > 0 ? plot.left + (value / niceMax) * plot.width : plot.left
     : (value: number) =>
-        niceMax > 0 ? plot.baselineY - (value / niceMax) * plot.height : plot.baselineY;
+        niceMax > 0
+          ? plot.baselineY - (value / niceMax) * plot.height
+          : plot.baselineY;
 
   const ticks: TickMark[] = Array.from({ length: tickCount + 1 }, (_, i) => {
     const value = i * step;
@@ -364,12 +262,26 @@ function buildGeometry(
         if (horizontal) {
           const segX = v0 + insetNear;
           const segWidth = Math.max(0, v1 - insetFar - segX);
-          path = roundedRectPath(segX, bandStart, segWidth, bandInner, radius, edge);
+          path = roundedRectPath(
+            segX,
+            bandStart,
+            segWidth,
+            bandInner,
+            radius,
+            edge,
+          );
           if (segX + segWidth > tip) tip = segX + segWidth;
         } else {
           const segY = v1 + insetFar;
           const segHeight = Math.max(0, v0 - insetNear - segY);
-          path = roundedRectPath(bandStart, segY, bandInner, segHeight, radius, edge);
+          path = roundedRectPath(
+            bandStart,
+            segY,
+            bandInner,
+            segHeight,
+            radius,
+            edge,
+          );
           if (segY < tip) tip = segY;
         }
 
@@ -377,7 +289,12 @@ function buildGeometry(
           rowIndex,
           seriesKey: series.key,
           path,
-          colorVar: seriesColor(config.indexOf(series), config.length, accent, accentTo),
+          colorVar: seriesColor(
+            config.indexOf(series),
+            config.length,
+            accent,
+            accentTo,
+          ),
         });
         cumulative += value;
       });
@@ -385,7 +302,8 @@ function buildGeometry(
       const seriesCount = visibleConfig.length;
       const groupGap = seriesCount > 1 ? bandInner * GROUP_INNER_GAP_RATIO : 0;
       const totalGap = groupGap * Math.max(0, seriesCount - 1);
-      const barThickness = seriesCount > 0 ? Math.max(0, (bandInner - totalGap) / seriesCount) : 0;
+      const barThickness =
+        seriesCount > 0 ? Math.max(0, (bandInner - totalGap) / seriesCount) : 0;
 
       visibleConfig.forEach((series, seriesIndex) => {
         const value = numberOrZero(row[series.key]);
@@ -395,12 +313,26 @@ function buildGeometry(
         if (horizontal) {
           const barEnd = valueScale(value);
           const barLength = Math.max(0, barEnd - plot.left);
-          path = roundedRectPath(plot.left, barStart, barLength, barThickness, metrics.barRadius, edge);
+          path = roundedRectPath(
+            plot.left,
+            barStart,
+            barLength,
+            barThickness,
+            metrics.barRadius,
+            edge,
+          );
           if (barEnd > tip) tip = barEnd;
         } else {
           const barY = valueScale(value);
           const barHeight = Math.max(0, plot.baselineY - barY);
-          path = roundedRectPath(barStart, barY, barThickness, barHeight, metrics.barRadius, edge);
+          path = roundedRectPath(
+            barStart,
+            barY,
+            barThickness,
+            barHeight,
+            metrics.barRadius,
+            edge,
+          );
           if (barY < tip) tip = barY;
         }
 
@@ -408,7 +340,12 @@ function buildGeometry(
           rowIndex,
           seriesKey: series.key,
           path,
-          colorVar: seriesColor(config.indexOf(series), config.length, accent, accentTo),
+          colorVar: seriesColor(
+            config.indexOf(series),
+            config.length,
+            accent,
+            accentTo,
+          ),
         });
       });
     }
@@ -428,7 +365,8 @@ function buildGeometry(
 
 function nearestBandIndex(bands: Band[], pointerPos: number): number | null {
   for (const band of bands) {
-    if (pointerPos >= band.pos && pointerPos <= band.pos + band.size) return band.rowIndex;
+    if (pointerPos >= band.pos && pointerPos <= band.pos + band.size)
+      return band.rowIndex;
   }
   return null;
 }
@@ -442,12 +380,13 @@ export const BarChart = memo(
       horizontal = false,
       accent,
       accentTo,
-      showLegend,
+      legend,
       interactive = true,
       animate = false,
       textSize = "2xs",
       showAxisLabels = true,
       className,
+      style,
       onPointerMove,
       onPointerLeave,
       "aria-label": ariaLabel,
@@ -458,7 +397,7 @@ export const BarChart = memo(
     const clipId = useId();
     const plotRef = useRef<HTMLDivElement | null>(null);
     const tooltipRef = useRef<HTMLDivElement | null>(null);
-    const { box, isMeasured } = useMeasuredBox(plotRef);
+    const { box, isMeasured } = useMeasuredBox(plotRef, DEFAULT_BOX);
     const [hiddenKeys, setHiddenKeys] = useState<Set<string>>(() => new Set());
     const [activeRowIndex, setActiveRowIndex] = useState<number | null>(null);
     const tooltipSize = useMeasuredSize(tooltipRef, activeRowIndex);
@@ -512,7 +451,11 @@ export const BarChart = memo(
       });
     }, []);
 
-    const resolvedShowLegend = showLegend ?? config.length > 1;
+    const resolvedLegend: ChartLegendPosition =
+      legend ?? (config.length > 1 ? "bottom" : "none");
+    const isVerticalLegend =
+      resolvedLegend === "left" || resolvedLegend === "right";
+    const legendGap = metrics.spacing * LEGEND_GAP_RATIO[textSize];
     const activeBand =
       activeRowIndex !== null ? geometry.bands[activeRowIndex] : undefined;
     const activeRow =
@@ -521,25 +464,54 @@ export const BarChart = memo(
       ? horizontal
         ? {
             left: activeBand.tip + TOOLTIP_OFFSET,
-            top: clamp(activeBand.center - tooltipSize.height / 2, 0, box.height - tooltipSize.height),
+            top: clamp(
+              activeBand.center - tooltipSize.height / 2,
+              0,
+              box.height - tooltipSize.height,
+            ),
             transform: undefined,
           }
         : {
-            left: clamp(activeBand.center - tooltipSize.width / 2, 0, box.width - tooltipSize.width),
+            left: clamp(
+              activeBand.center - tooltipSize.width / 2,
+              0,
+              box.width - tooltipSize.width,
+            ),
             top: activeBand.tip,
             transform: TOOLTIP_TRANSFORM,
           }
       : { left: 0, top: 0, transform: undefined };
 
+    const legendNode = resolvedLegend !== "none" && (
+      <ChartLegend
+        config={config}
+        hiddenKeys={hiddenKeys}
+        onToggle={toggleSeries}
+        accent={accent}
+        accentTo={accentTo}
+        textSize={textSize}
+        vertical={isVerticalLegend}
+        paddingLeft={geometry.plot.left}
+      />
+    );
+
     return (
       <div
         ref={(node) => setRef(ref, node)}
-        className={cx(DEFAULT_SIZE_CLASSES, "flex flex-col gap-2.5 text-foreground-high", className)}
+        className={cx(
+          DEFAULT_SIZE_CLASSES,
+          "flex text-foreground-high",
+          isVerticalLegend ? "flex-row" : "flex-col",
+          className,
+        )}
+        style={{ ...style, gap: legendGap }}
         {...props}
       >
+        {resolvedLegend === "top" && legendNode}
+        {resolvedLegend === "left" && legendNode}
         <div
           ref={plotRef}
-          className="relative min-h-0 flex-1"
+          className="relative min-h-0 min-w-0 flex-1"
           onPointerMove={(event: PointerEvent<HTMLDivElement>) => {
             onPointerMove?.(event);
             if (!interactive) return;
@@ -580,7 +552,10 @@ export const BarChart = memo(
                       textAnchor="middle"
                       dominantBaseline="hanging"
                       fill="currentColor"
-                      className={cx(TEXT_SIZE_CLASSES[textSize], "text-foreground-medium")}
+                      className={cx(
+                        TEXT_SIZE_CLASSES[textSize],
+                        "text-foreground-medium",
+                      )}
                     >
                       {tick.value.toLocaleString()}
                     </text>
@@ -601,12 +576,15 @@ export const BarChart = memo(
                   )}
                   {showAxisLabels && (
                     <text
-                      x={geometry.plot.left - metrics.spacing * 2}
+                      x={0}
                       y={tick.pos}
-                      textAnchor="end"
+                      textAnchor="start"
                       dominantBaseline="middle"
                       fill="currentColor"
-                      className={cx(TEXT_SIZE_CLASSES[textSize], "text-foreground-medium")}
+                      className={cx(
+                        TEXT_SIZE_CLASSES[textSize],
+                        "text-foreground-medium",
+                      )}
                     >
                       {tick.value.toLocaleString()}
                     </text>
@@ -651,7 +629,9 @@ export const BarChart = memo(
                   d={segment.path}
                   fill={segment.colorVar}
                   opacity={
-                    !interactive || activeRowIndex === null || activeRowIndex === segment.rowIndex
+                    !interactive ||
+                    activeRowIndex === null ||
+                    activeRowIndex === segment.rowIndex
                       ? 1
                       : 0.35
                   }
@@ -685,12 +665,15 @@ export const BarChart = memo(
                 horizontal ? (
                   <text
                     key={band.rowIndex}
-                    x={geometry.plot.left - metrics.spacing * 2}
+                    x={0}
                     y={band.center}
-                    textAnchor="end"
+                    textAnchor="start"
                     dominantBaseline="middle"
                     fill="currentColor"
-                    className={cx(TEXT_SIZE_CLASSES[textSize], "text-foreground-medium")}
+                    className={cx(
+                      TEXT_SIZE_CLASSES[textSize],
+                      "text-foreground-medium",
+                    )}
                   >
                     {band.label}
                   </text>
@@ -701,7 +684,10 @@ export const BarChart = memo(
                     y={box.height - metrics.spacing}
                     textAnchor="middle"
                     fill="currentColor"
-                    className={cx(TEXT_SIZE_CLASSES[textSize], "text-foreground-medium")}
+                    className={cx(
+                      TEXT_SIZE_CLASSES[textSize],
+                      "text-foreground-medium",
+                    )}
                   >
                     {band.label}
                   </text>
@@ -725,9 +711,18 @@ export const BarChart = memo(
                     <span
                       aria-hidden="true"
                       className="size-2 shrink-0 rounded-full"
-                      style={{ backgroundColor: seriesColor(config.indexOf(series), config.length, accent, accentTo) }}
+                      style={{
+                        backgroundColor: seriesColor(
+                          config.indexOf(series),
+                          config.length,
+                          accent,
+                          accentTo,
+                        ),
+                      }}
                     />
-                    <span className="text-foreground-medium">{series.label}</span>
+                    <span className="text-foreground-medium">
+                      {series.label}
+                    </span>
                     <span className="ml-auto font-medium tabular-nums">
                       {numberOrZero(activeRow[series.key]).toLocaleString()}
                     </span>
@@ -737,39 +732,8 @@ export const BarChart = memo(
             </div>
           )}
         </div>
-        {resolvedShowLegend && (
-          <div
-            className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1.5"
-            style={{ paddingLeft: geometry.plot.left }}
-          >
-            {config.map((series, index) => {
-              const isHidden = hiddenKeys.has(series.key);
-              const Icon = series.icon;
-              return (
-                <button
-                  key={series.key}
-                  type="button"
-                  onClick={() => toggleSeries(series.key)}
-                  aria-pressed={!isHidden}
-                  className={cx(
-                    FOCUS_RING,
-                    TEXT_SIZE_CLASSES[textSize],
-                    "flex items-center gap-1.5 rounded-chip text-foreground-medium transition-opacity duration-rapid ease-standard hover:text-foreground-high",
-                    isHidden && "opacity-disabled",
-                  )}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="size-2 shrink-0 rounded-full"
-                    style={{ backgroundColor: seriesColor(index, config.length, accent, accentTo) }}
-                  />
-                  {Icon && <Icon className="size-icon-xs shrink-0" aria-hidden="true" />}
-                  <span>{series.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        )}
+        {resolvedLegend === "right" && legendNode}
+        {resolvedLegend === "bottom" && legendNode}
         <table className="sr-only" aria-label={ariaLabel ?? "Chart data"}>
           <thead>
             <tr>
