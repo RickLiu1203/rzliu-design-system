@@ -15,6 +15,12 @@ export const AXIS_RESERVE_RATIO: Record<
   sm: { text: 11, tick: 8 },
 };
 
+export const Y_AXIS_LABEL_GAP_RATIO: Record<ChartTextSize, number> = {
+  "2xs": 2,
+  xs: 2.5,
+  sm: 3,
+};
+
 export const LEGEND_GAP_RATIO: Record<ChartTextSize, number> = {
   "2xs": 3.5,
   xs: 4,

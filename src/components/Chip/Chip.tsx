@@ -11,6 +11,7 @@ import { usePressBounce } from "../../lib/usePressBounce";
 import "./Chip.css";
 
 export type ChipSize = "xs" | "sm" | "md";
+export type ChipTone = "neutral" | "positive" | "negative";
 
 export interface ChipProps extends Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
@@ -20,6 +21,12 @@ export interface ChipProps extends Omit<
    * foundation. No `lg` -- chips are a compact, densely-repeated control by
    * convention. */
   size?: ChipSize;
+  /** Semantic color override for the label text and icon, independent of
+   * `selected`. `positive`/`negative` map to the Foundations status tokens
+   * (`--color-success`/`--color-error`) -- the only two status colors in the
+   * system -- for things like income/expense filter chips. Leave as
+   * `neutral` for a plain, non-semantic chip. */
+  tone?: ChipTone;
   /** Whether this chip is the active member of a filter set or choice group.
    * Fully controlled -- Chip holds no internal selection state. Omit for
    * chips with no selection concept (e.g. a plain dismissible tag chip). */
@@ -70,10 +77,17 @@ const PRESS_INTENSITY: Record<ChipSize, number> = {
 };
 
 const RESTING_CLASSES =
-  "border-border bg-transparent text-foreground-high hover:inset-shadow-[0_0_0_999px_var(--color-overlay-hover)]";
+  "border-border bg-transparent hover:inset-shadow-[0_0_0_999px_var(--color-overlay-hover)]";
 
 const SELECTED_CLASSES =
-  "border-transparent bg-surface-selected text-foreground-high hover:inset-shadow-[0_0_0_999px_var(--color-overlay-hover)]";
+  "border-transparent bg-surface-selected hover:inset-shadow-[0_0_0_999px_var(--color-overlay-hover)]";
+
+const NEUTRAL_TEXT_CLASSES = "text-foreground-high";
+
+const TONE_TEXT_CLASSES: Record<Exclude<ChipTone, "neutral">, string> = {
+  positive: "text-success",
+  negative: "text-error",
+};
 
 function resolveDismissLabel(
   dismissLabel: string | undefined,
@@ -88,6 +102,7 @@ export const Chip = memo(
     {
       size = "sm",
       selected,
+      tone = "neutral",
       leadingIcon,
       onDismiss,
       dismissLabel,
@@ -102,7 +117,9 @@ export const Chip = memo(
     },
     ref,
   ) {
-    const toneClasses = selected ? SELECTED_CLASSES : RESTING_CLASSES;
+    const surfaceClasses = selected ? SELECTED_CLASSES : RESTING_CLASSES;
+    const textClasses =
+      tone === "neutral" ? NEUTRAL_TEXT_CLASSES : TONE_TEXT_CLASSES[tone];
 
     const pressBounce = usePressBounce<HTMLButtonElement>(
       onDismiss ? null : ref,
@@ -159,7 +176,8 @@ export const Chip = memo(
             BUTTON_ROOT_CLASSES,
             SIZE_CLASSES[size],
             GAP_CLASSES[size],
-            toneClasses,
+            surfaceClasses,
+            textClasses,
             className,
           )}
           {...props}
@@ -179,7 +197,8 @@ export const Chip = memo(
           DIV_ROOT_CLASSES,
           SIZE_CLASSES[size],
           GAP_CLASSES[size],
-          toneClasses,
+          surfaceClasses,
+          textClasses,
           isExiting && "chip-exit pointer-events-none",
           className,
         )}

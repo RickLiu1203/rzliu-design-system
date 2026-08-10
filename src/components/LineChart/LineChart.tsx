@@ -25,6 +25,7 @@ import {
   LEGEND_GAP_RATIO,
   TEXT_SIZE_CLASSES,
   TOOLTIP_TRANSFORM,
+  Y_AXIS_LABEL_GAP_RATIO,
 } from "../Chart/chartConstants";
 import type {
   CategoricalDatum,
@@ -155,13 +156,16 @@ function buildGeometry(
 ): ChartGeometry {
   const reserve = AXIS_RESERVE_RATIO[textSize];
   const textAxisSize = showAxisLabels ? metrics.spacing * reserve.text : 0;
+  const labelGap = showAxisLabels
+    ? metrics.spacing * Y_AXIS_LABEL_GAP_RATIO[textSize]
+    : 0;
   const tickAxisSize = showAxisLabels ? metrics.spacing * reserve.tick : 0;
   const topPadding = metrics.spacing * 3;
 
   const plot: PlotMetrics = {
-    left: textAxisSize,
+    left: textAxisSize + labelGap,
     top: topPadding,
-    width: Math.max(0, width - textAxisSize),
+    width: Math.max(0, width - textAxisSize - labelGap),
     height: Math.max(0, height - topPadding - tickAxisSize),
     baselineY: height - tickAxisSize,
   };
