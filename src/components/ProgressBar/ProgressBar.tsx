@@ -52,8 +52,8 @@ const TRACK_SIZE_CLASSES: Record<ProgressBarSize, string> = {
 
 const VALUE_TEXT_CLASSES: Record<ProgressBarSize, string> = {
   sm: "min-w-10 text-xs",
-  md: "min-w-10 text-xs",
-  lg: "min-w-12 text-sm",
+  md: "min-w-10 text-sm",
+  lg: "min-w-12 text-base",
 };
 
 export const ProgressBar = memo(
